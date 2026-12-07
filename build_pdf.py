@@ -53,9 +53,10 @@ FIGURE_CAPTIONS = {
         "(N = 1,129 unique donors; <em>r</em> = 0.5221, <em>q</em> = 1.77 × 10⁻⁷⁸) <em>ABL1</em> versus <em>BCR</em> "
         "co-essentiality across 8/9 <em>BCR</em>–<em>ABL1</em>+ CML donors (duplicate PT-y8u0p3 P2UR/K-562 collapsed), "
         "bypass control HAP1 (+0.0233), <em>NUP214</em>–<em>ABL1</em> T-ALL PEER (-0.4527), and four <em>BCR</em>-neutral "
-        "non-fusion outliers. (C) PRISM 24Q2 2.5 µM non-fusion killing (% viability log2FC &lt; -1.0) across REP.PRIMARY (PRI) "
-        "and REP.1M (1M), showing selective CML activity for asciminib (9.5% of 856 non-fusion / 9.6% of 757 solid; CML median "
-        "-1.72, <em>q</em> = 1.39 × 10⁻⁷) alongside the 7.9-fold imatinib batch shift between REP.1M (3.1%) and REP.PRIMARY (24.6%)."
+        "non-fusion outliers. (C) PRISM 24Q2 2.5 µM non-fusion viability decrements (% viability log2FC &lt; -1.0) across REP.PRIMARY (PRI) "
+        "and REP.1M (1M), showing selective CML activity for asciminib (9.5% of 856 all non-fusion / 9.6% of 757 annotated solid; CML median "
+        "-1.72, <em>q</em> = 1.39 × 10⁻⁷) alongside the imatinib cross-screen shift between REP.PRIMARY (24.55% annotated solid) and REP.1M "
+        "(3.12% all non-fusion, 7.9-fold; 2.76% annotated solid, 8.9-fold)."
     ),
     "figures/fig2_abl1_geo_cellgemma.png": (
         "Figure 2. Seven-Cohort Human NCBI GEO Bulk RNA-Seq Atlas and Verbatim CellGemma Empirical Calibration. "
@@ -72,15 +73,15 @@ FIGURE_CAPTIONS = {
     ),
     "figures/fig3_abl1_faers_pharmacovigilance.png": (
         "Figure 3. Primary 27-Quarter FDA FAERS Pharmacovigilance (2020Q1–2026Q3, N = 9,779,939 Surviving Cases After "
-        "Purging 60,429 Deleted Cases) Across Six Approved ABL1 TKIs. (A) CML-restricted (N = 30,201; 15 MedDRA clusters) "
+        "Purging 60,429 Deleted Cases) Across Six Approved ABL1 TKIs. (A) Strict competing-diagnosis-excluded CML-restricted (N = 30,050; 15 MedDRA clusters) "
         "within-CML ROR matrix († BH-FDR <em>q</em> &lt; 0.05 and ROR &gt; 1.0) highlighting asciminib composite "
-        "pancreatitis/lipase (ROR = 4.94, splitting 45/45 into clinical pancreatitis ROR = 3.06 and lab elevation ROR = 11.37), "
-        "ponatinib hypertension (4.19) and pancreatitis (3.02), nilotinib AOE (5.86), QTc (5.80), and hyperglycemia/dyslipidemia "
-        "(4.42), dasatinib pleural effusion (3.76) and PAH (1.70), and bosutinib diarrhea (5.72) and hepatotoxicity (2.01). "
+        "pancreatitis/lipase (ROR = 4.97, splitting 45/45 into clinical pancreatitis codes ROR = 3.09 and isolated lab-code elevations ROR = 11.32), "
+        "ponatinib hypertension (4.07) and pancreatitis (3.02), nilotinib AOE (5.87), QTc (5.77), and hyperglycemia/dyslipidemia "
+        "(4.44), dasatinib pleural effusion (3.77) and PAH (1.70), and bosutinib diarrhea (5.71) and hepatotoxicity (2.03). "
         "(B) Strictly disjoint (0-overlap) CML active-comparator ORs and co-reporting DDIs (95% CI), including ponatinib + "
-        "CYP3A4i hepatotoxicity (OR = 3.49, <em>q</em> = 0.0026; 2/13 THER-evaluable, 12/13 triazole-driven), dasatinib + PPI "
-        "failure (OR = 2.00, <em>q</em> = 0.0044; 0/33 THER-evaluable; overlapping levothyroxine control OR = 1.73), "
-        "underpowered asciminib + PPI nullity (OR = 0.53, 0/1 THER overlap), and asciminib + statin negative control. "
+        "CYP3A4i hepatotoxicity (OR = 3.10, <em>q</em> = 0.012; 2/11 THER-evaluable, 10/11 triazole co-reported), dasatinib + PPI/H2 "
+        "failure (OR = 2.01, <em>q</em> = 0.0049; 0/33 THER-evaluable; overlapping levothyroxine control OR = 1.75), "
+        "underpowered asciminib + PPI/H2 null co-reporting (OR = 0.53, 0/1 THER overlap), and asciminib + statin negative control. "
         "(C) Annual CML primary-suspect report volume showing post-ASC4FIRST asciminib growth (*2026 covers Q1–Q3 only)."
     ),
     "figures/fig4_abl1_structure_sasa.png": (
@@ -93,7 +94,7 @@ FIGURE_CAPTIONS = {
         "external crystallographic lattice burial (ΔSASA, occ &gt; 0.0) reaching -73.2 Å² on 8SSN asciminib (collapsing O23 "
         "from 41.5 to 2.7 Å²) and -88.1 to -116.2 Å² on surface lysines. (C) Proximal surface-lysine density asymmetry "
         "(10–25 Å): 1 modeled in 5MO4 (K508/K512 disordered) and 8SSN Asm1 (truncated 63–507), 2 (3 ≤ 30 Å) in 8SSN Asm2 "
-        "Chain B, and 4 in full-length autoinhibited 1OPK (K512/K508/K404/K467) versus 6–9 around Type II ATP exits."
+        "Chain B, and 4 in engineered D363N autoinhibited SH3–SH2–kinase construct 1OPK (64–512; K512/K508/K404/K467) versus 6–9 around Type II ATP exits."
     ),
     "figures/fig5_abl1_protac_design.png": (
         "Figure 5. Dual-Pocket bRo5 AbbVie MPS Physicochemical Trade-Off and Six RDKit-Validated ABL1 PROTAC Blueprints. "
@@ -120,7 +121,7 @@ def make_figure_html(rel_path: str, max_h_in: float) -> str:
     alt_clean = re.sub(r"<[^>]+>", "", cap)[:60]
     return (
         f'<figure class="pub-fig">\n'
-        f'  <img src="{img_to_data_uri(rel_path)}" style="width:100%;max-height:{max_h_in}in;object-fit:contain;" alt="{alt_clean}" />\n'
+        f'  <img src="{img_to_data_uri(rel_path)}" style="width:7.44in;height:auto;display:block;margin:0 auto;" alt="{alt_clean}" />\n'
         f'  <figcaption>{cap}</figcaption>\n'
         f'</figure>\n'
     )

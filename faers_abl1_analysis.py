@@ -745,12 +745,15 @@ def main() -> None:
 
     has_ps_heme_indi = np.zeros(n_cases, dtype=np.bool_)
     has_ps_cml_indi = np.zeros(n_cases, dtype=np.bool_)
+    has_ps_cml_inclusive = np.zeros(n_cases, dtype=np.bool_)
     has_ps_cml_noncml_coindi = np.zeros(n_cases, dtype=np.bool_)
     has_ps_ph_all_indi = np.zeros(n_cases, dtype=np.bool_)
+    has_ps_ph_all_nonall_coindi = np.zeros(n_cases, dtype=np.bool_)
     has_ps_all_broad_indi = np.zeros(n_cases, dtype=np.bool_)
     has_ps_phneg_or_tall = np.zeros(n_cases, dtype=np.bool_)
     # Strict per-TKI PS-linked indication masks (INDI.indi_drug_seq == TKI's own PS drug_seq!)
     tki_ps_cml_mask = np.zeros(n_cases, dtype=np.uint16)
+    tki_ps_cml_inclusive_mask = np.zeros(n_cases, dtype=np.uint16)
     tki_ps_ph_all_mask = np.zeros(n_cases, dtype=np.uint16)
     tki_ps_all_broad_mask = np.zeros(n_cases, dtype=np.uint16)
     tki_ps_phneg_tall_mask = np.zeros(n_cases, dtype=np.uint16)
@@ -848,9 +851,21 @@ def main() -> None:
 
             indi_mem = find_zip_member(zf, "INDI")
             if indi_mem:
+                CODING_ONLY_EXCEPTIONS = {
+                    "PHILADELPHIA CHROMOSOME POSITIVE",
+                    "PHILADELPHIA CHROMOSOME TEST",
+                    "PRODUCT USED FOR UNKNOWN INDICATION",
+                }
+                PHPLUS_ALL_SYNONYM_ALLOWED = {
+                    "B-CELL TYPE ACUTE LEUKAEMIA",
+                    "B-CELL TYPE ACUTE LEUKEMIA",
+                    "CENTRAL NERVOUS SYSTEM LEUKAEMIA",
+                    "CENTRAL NERVOUS SYSTEM LEUKEMIA",
+                }
                 q_seq_cml_flag: dict[tuple[int, str], bool] = defaultdict(bool)
                 q_seq_noncml_flag: dict[tuple[int, str], bool] = defaultdict(bool)
                 q_seq_ph_all_flag: dict[tuple[int, str], bool] = defaultdict(bool)
+                q_seq_nonall_flag: dict[tuple[int, str], bool] = defaultdict(bool)
                 q_seq_all_broad_flag: dict[tuple[int, str], bool] = defaultdict(bool)
                 q_seq_phneg_tall_flag: dict[tuple[int, str], bool] = defaultdict(bool)
                 with zf.open(indi_mem) as f:
@@ -881,9 +896,8 @@ def main() -> None:
                             if is_heme:
                                 has_ps_heme_indi[cidx] = True
                             if is_cml:
-                                has_ps_cml_indi[cidx] = True
                                 q_seq_cml_flag[key_cs] = True
-                            elif ipt not in {"PHILADELPHIA CHROMOSOME POSITIVE", "PHILADELPHIA CHROMOSOME TEST", "PRODUCT USED FOR UNKNOWN INDICATION"}:
+                            elif ipt not in CODING_ONLY_EXCEPTIONS:
                                 q_seq_noncml_flag[key_cs] = True
                             if is_ph_all:
                                 q_seq_ph_all_flag[key_cs] = True
@@ -891,26 +905,38 @@ def main() -> None:
                                 q_seq_all_broad_flag[key_cs] = True
                             if is_phneg_tall:
                                 q_seq_phneg_tall_flag[key_cs] = True
+                            if (not is_ph_all) and (not is_all_broad) and (ipt not in PHPLUS_ALL_SYNONYM_ALLOWED) and (ipt not in CODING_ONLY_EXCEPTIONS):
+                                q_seq_nonall_flag[key_cs] = True
                         if tb:
                             if is_heme:
                                 tki_ps_heme_mask[cidx] |= tb
-                            if is_cml:
-                                tki_ps_cml_mask[cidx] |= tb
                             if is_phneg_tall:
                                 tki_ps_phneg_tall_mask[cidx] |= tb
-                # Resolve per-(case, seq) Ph+ ALL purity (zero Ph-neg/T-ALL leakage on same qualifying PS drug sequence)
+                # Resolve strict per-(case, PS drug_seq) purity:
+                # ZERO competing diagnoses on any qualifying CML or explicit Ph+ ALL PS drug sequence!
                 for key_cs in set(q_seq_ph_all_flag.keys()) | set(q_seq_all_broad_flag.keys()) | set(q_seq_cml_flag.keys()):
                     cidx, iseq = key_cs
                     tb = q_tki_ps_seq_bits.get(key_cs, 0)
-                    if q_seq_cml_flag.get(key_cs) and q_seq_noncml_flag.get(key_cs):
-                        has_ps_cml_noncml_coindi[cidx] = True
+                    if q_seq_cml_flag.get(key_cs):
+                        has_ps_cml_inclusive[cidx] = True
+                        if tb:
+                            tki_ps_cml_inclusive_mask[cidx] |= tb
+                        if q_seq_noncml_flag.get(key_cs):
+                            has_ps_cml_noncml_coindi[cidx] = True
+                        else:
+                            has_ps_cml_indi[cidx] = True
+                            if tb:
+                                tki_ps_cml_mask[cidx] |= tb
                     if q_seq_phneg_tall_flag.get(key_cs):
                         has_ps_phneg_or_tall[cidx] = True
                         continue
                     if q_seq_ph_all_flag.get(key_cs):
-                        has_ps_ph_all_indi[cidx] = True
-                        if tb:
-                            tki_ps_ph_all_mask[cidx] |= tb
+                        if q_seq_nonall_flag.get(key_cs):
+                            has_ps_ph_all_nonall_coindi[cidx] = True
+                        else:
+                            has_ps_ph_all_indi[cidx] = True
+                            if tb:
+                                tki_ps_ph_all_mask[cidx] |= tb
                     if q_seq_all_broad_flag.get(key_cs):
                         has_ps_all_broad_indi[cidx] = True
                         if tb:
@@ -1027,7 +1053,7 @@ def main() -> None:
         return (both_starts, provable_ov, True, False, True)
 
     # -----------------------------------------------------------------------
-    # Define Clean Analysis Strata (Explicit Ph+ ALL Primary; Broad ALL & Exclusive CML Sensitivity)
+    # Define Clean Analysis Strata (Strict Same-Sequence Exclusive Purity for CML & Explicit Ph+ ALL)
     # -----------------------------------------------------------------------
     strata_defs = {
         "Global_FAERS": np.ones(n_cases, dtype=np.bool_),
@@ -1038,7 +1064,7 @@ def main() -> None:
         "PhPlus_ALL_Explicit": has_ps_ph_all_indi,
     }
     sens_strata_defs = {
-        "CML_Exclusive_NoCoIndi": has_ps_cml_indi & (~has_ps_cml_noncml_coindi),
+        "CML_Inclusive_AnyCoIndi": has_ps_cml_inclusive,
         "ALL_Broad_NoPhNeg_NoTALL": has_ps_all_broad_indi,
     }
     print("\n=== Cohort Strata Denominators (Canonical N = 9,779,939) ===")
@@ -1046,11 +1072,16 @@ def main() -> None:
         print(f"  {sname:34s}: N = {int(smask.sum()):,}")
     for sname, smask in sens_strata_defs.items():
         print(f"  [Sens] {sname:27s}: N = {int(smask.sum()):,}")
+    print(f"  [Audit] Excluded mixed-indication CML cases: {int((has_ps_cml_inclusive & (~has_ps_cml_indi)).sum()):,}")
+    print(f"  [Audit] Excluded mixed-indication Explicit Ph+ ALL cases: {int((has_ps_ph_all_nonall_coindi & (~has_ps_ph_all_indi)).sum()):,}")
+    print(f"  [Audit] Overlap between CML_Restricted and PhPlus_ALL_Explicit: {int((has_ps_cml_indi & has_ps_ph_all_indi).sum()):,}")
 
     # Helper to select strictly PS-linked exposed mask for drug d in stratum s
     def exposed_mask_for(drug: str, sname: str) -> np.ndarray:
         bit = DRUG_BIT[drug]
         base = strata_defs[sname] if sname in strata_defs else sens_strata_defs[sname]
+        if sname == "CML_Inclusive_AnyCoIndi":
+            return base & ((tki_ps_cml_inclusive_mask & bit) != 0)
         if sname.startswith("CML_"):
             return base & ((tki_ps_cml_mask & bit) != 0)
         if sname == "PhPlus_ALL_Explicit":
@@ -1334,22 +1365,22 @@ def main() -> None:
                 "endpoint": lbl,
                 **compute_2x2_metrics(a, b, c, d),
             })
-    # (b) Exclusive-CML (no non-CML co-indications on qualifying PS sequence) key H2H & ROR
-    cml_excl = sens_strata_defs["CML_Exclusive_NoCoIndi"]
+    # (b) Inclusive-CML sensitivity (permitting same-sequence non-CML co-indications) key RORs
+    cml_incl = sens_strata_defs["CML_Inclusive_AnyCoIndi"]
     for drug, ae_name in [("asciminib", "Pancreatitis_Lipase"), ("ponatinib", "Hypertension"),
                           ("nilotinib", "Arterial_Occlusive_Events"), ("dasatinib", "Pleural_Effusion")]:
-        em = exposed_mask_for(drug, "CML_Exclusive_NoCoIndi")
-        bg = cml_excl & (~em)
+        em = exposed_mask_for(drug, "CML_Inclusive_AnyCoIndi")
+        bg = cml_incl & (~em)
         has_ae = (ae_mask & AE_BIT[ae_name]) != 0
         a = int((em & has_ae).sum())
         b = int(em.sum()) - a
         c = int((bg & has_ae).sum())
         d = int(bg.sum()) - c
         sens_rows.append({
-            "sensitivity_audit": "CML_Exclusive_NoCoIndi_ROR",
-            "stratum": "CML_Exclusive_NoCoIndi",
+            "sensitivity_audit": "CML_Inclusive_AnyCoIndi_ROR",
+            "stratum": "CML_Inclusive_AnyCoIndi",
             "exposure": drug,
-            "comparator": "Rest_of_CML_Exclusive",
+            "comparator": "Rest_of_CML_Inclusive",
             "endpoint": ae_name,
             **compute_2x2_metrics(a, b, c, d),
         })

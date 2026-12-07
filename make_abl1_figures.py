@@ -185,14 +185,14 @@ def make_fig1() -> None:
         "JURL-MK1": (-1.75, -1.86, "left"),
         "K-562": (-1.36, -1.67, "left"),
         "KCL-22": (-1.54, -1.00, "left"),
-        "KU812": (-1.32, -0.56, "left"),
-        "P2UR/K-562": (-0.54, -1.32, "left"),
+        "KU812": (-1.30, -0.68, "left"),
+        "P2UR/K-562": (-0.42, -1.32, "left"),
         "EM-2": (-0.84, -0.73, "right"),
         "CML-T1": (-0.42, -0.27, "left"),
         "HAP1": (0.14, -0.22, "right"),
         "PEER": (-0.37, 0.25, "left"),
         "UOK101": (-0.86, 0.30, "right"),
-        "SCC-3": (-0.58, 0.43, "center"),
+        "SCC-3": (-0.58, 0.43, "right"),
     }
     for _, r in m24.iterrows():
         cl = r["cell_line"]
@@ -257,8 +257,8 @@ def make_fig1() -> None:
     axC.set_yticklabels(labels_c, fontsize=6.0, fontweight="bold")
     axC.invert_yaxis()
     axC.set_xlim(0, 108)
-    axC.set_xlabel("Non-Fusion Models Killed (% Viab. Log2FC < -1.0)")
-    axC.set_title("PRISM 24Q2 Off-Target Kill (*CML q < 1e-6)", pad=5)
+    axC.set_xlabel("Non-Fusion Models (% Viab. Log2FC < -1.0)")
+    axC.set_title("PRISM 24Q2 Non-Fusion Viability (*CML q < 1e-6)", pad=5)
 
     fig.savefig(FIG_DIR / "fig1_abl1_depmap_prism.png", dpi=300)
     plt.close(fig)
@@ -464,7 +464,8 @@ def make_fig3() -> None:
     axA.set_xticklabels(drugs_lbl, fontsize=6.1, fontweight="bold", rotation=22, ha="right")
     axA.set_yticks(np.arange(len(aes_10)))
     axA.set_yticklabels([a[1] for a in aes_10], fontsize=6.1, fontweight="bold")
-    axA.set_title("CML-Restricted (N=30,201) RORs", pad=6)
+    n_cml_total = int(sub_c["a"].iloc[0] + sub_c["b"].iloc[0] + sub_c["c"].iloc[0] + sub_c["d"].iloc[0])
+    axA.set_title(f"CML-Restricted (N={n_cml_total:,}) RORs", pad=6)
     cbar = fig.colorbar(im, ax=axA, fraction=0.045, pad=0.025)
     cbar.set_label("Log2(ROR vs Rest of CML)", fontsize=6.2)
     cbar.ax.tick_params(labelsize=5.9)
@@ -495,7 +496,7 @@ def make_fig3() -> None:
     ddi_picks = [
         ("ponatinib", "CYP3A4_Inhib", "Hepatotoxicity_DILI", "Pon+CYP3A4i DILI†", C_PURPLE),
         ("dasatinib", "Acid_Suppressant_PPI", "Treatment_Failure_Relapse", "Das+PPI Fail/Relapse†", C_PURPLE),
-        ("asciminib", "Acid_Suppressant_PPI", "Treatment_Failure_Relapse", "Asc+PPI Fail (pH-ind.)", C_BLUE),
+        ("asciminib", "Acid_Suppressant_PPI", "Treatment_Failure_Relapse", "Asc+PPI Fail (Null)", C_BLUE),
         ("asciminib", "Statin_NegCtrl", "Pancreatitis_Lipase", "NegCtrl: Asc+Statin", "#64748b"),
     ]
     for dg, cm, ae, lbl, col in ddi_picks:
@@ -577,31 +578,28 @@ def make_fig4() -> None:
         col = C_TEAL if is_myr else (C_BLUE if "T315I" in str(r["variant_1a"]) else (C_RED if r["min_dist_3ik3_ile315_a"] < 3.05 else C_AMBER))
         mk = "D" if is_myr else ("^" if "T315I" in str(r["variant_1a"]) else "o")
         axA.scatter([r["min_dist_3ik3_ile315_a"]], [r["min_dist_reported_myr_hotspot_a"]],
-                    color=col, marker=mk, s=44, edgecolor="black", lw=0.45, zorder=4)
+                    color=col, marker=mk, s=22, alpha=0.90, edgecolor="black", lw=0.40, zorder=4)
 
     # Non-crossing radial/monotonic leader-line layout for both clusters
     ann_a = {
-        # Myristoyl cluster fanned radially like clock hands (10, 1, 9, 8, 6, 5 o'clock) => ZERO crossing lines!
-        "1OPK": (20.4, 8.4, "right"),
+        # Myristoyl cluster fanned radially like clock hands => ZERO crossing lines!
+        "1OPK": (20.2, 8.6, "right"),
         "2FO0": (26.0, 7.6, "right"),
         "5MO4": (19.6, 6.0, "right"),
         "3K5V": (20.0, 2.7, "right"),
         "8SSN": (21.6, 1.3, "right"),
         "7N9G": (26.0, 0.2, "right"),
-        # ATP cluster strictly sorted descending by y-coordinate (22.70 -> 19.93) => ZERO crossing lines!
-        "2HYY": (8.2, 24.8, "left"),
-        "4TWP": (8.2, 23.4, "left"),
-        "3IK3": (8.2, 22.0, "left"),
-        "3CS9": (8.2, 20.6, "left"),
-        "9YUB": (8.2, 19.2, "left"),
-        "3UE4": (8.2, 17.8, "left"),
-        "2GQG": (8.2, 16.4, "left"),
+        # Representative ATP labels placed below/beside ATP cluster; zoomed inset resolves all 12 ATP structures!
+        "2HYY": (5.6, 24.7, "left"),
+        "3IK3": (5.6, 23.2, "left"),
+        "9YUB": (5.6, 18.2, "left"),
+        "3UE4": (5.6, 16.8, "left"),
     }
     short_nm = {
-        "5MO4": "5MO4 Ascim.", "8SSN": "8SSN Ascim.", "1OPK": "1OPK Myrist.",
+        "5MO4": "5MO4 Ascim.", "8SSN": "8SSN Ascim.", "1OPK": "1OPK Autoinhib.",
         "2FO0": "2FO0 Myrist.", "3K5V": "3K5V GNF-2", "7N9G": "7N9G Myr-Ima (2.8 Å)",
         "3UE4": "3UE4 Bosut.", "2GQG": "2GQG Dasat.", "2HYY": "2HYY Imat.",
-        "3IK3": "3IK3 Ponat. T315I", "3CS9": "3CS9 Nilot.", "4TWP": "4TWP Axit. T315I",
+        "3IK3": "3IK3 Ponat.", "3CS9": "3CS9 Nilot.", "4TWP": "4TWP Axit. T315I",
         "9YUB": "9YUB Relcob.",
     }
     for _, r in df.iterrows():
@@ -609,16 +607,56 @@ def make_fig4() -> None:
         if pid in ann_a:
             tx, ty, ha = ann_a[pid]
             axA.annotate(short_nm[pid], xy=(r["min_dist_3ik3_ile315_a"], r["min_dist_reported_myr_hotspot_a"]),
-                         xytext=(tx, ty), fontsize=5.75, fontweight="bold", color="#0f172a", ha=ha, va="center",
+                         xytext=(tx, ty), fontsize=5.7, fontweight="bold", color="#0f172a", ha=ha, va="center",
                          arrowprops=dict(arrowstyle="-", color="#94a3b8", lw=0.45))
 
+    # Zoomed inset in upper-right whitespace separating all 12 ATP-pocket structures clearly
+    ax_in = axA.inset_axes([0.55, 0.56, 0.43, 0.41])
+    ax_in.set_facecolor("#ffffff")
+    ax_in.axvspan(2.1, 3.05, color="#fee2e2", alpha=0.50, zorder=0)
+    atp_df = df[df["pocket_role"] != "Myristoyl_Allosteric"]
+    for _, r in atp_df.iterrows():
+        col = C_BLUE if "T315I" in str(r["variant_1a"]) else (C_RED if r["min_dist_3ik3_ile315_a"] < 3.05 else C_AMBER)
+        mk = "^" if "T315I" in str(r["variant_1a"]) else "o"
+        ax_in.scatter([r["min_dist_3ik3_ile315_a"]], [r["min_dist_reported_myr_hotspot_a"]],
+                      color=col, marker=mk, s=22, edgecolor="black", lw=0.40, zorder=4)
+    in_lbls = {
+        "2HYY": (2.52, 22.88, "center"),
+        "4WA9": (3.44, 22.92, "center"),
+        "4TWP": (3.76, 22.02, "center"),
+        "3IK3": (3.54, 21.62, "left"),
+        "3CS9": (3.22, 21.35, "center"),
+        "3QRJ": (2.55, 22.17, "right"),
+        "9YUB": (2.51, 20.92, "center"),
+        "3UE4": (2.31, 20.48, "center"),
+        "2GQG": (2.82, 19.88, "left"),
+        "2V7A": (3.42, 19.38, "left"),
+    }
+    for _, r in atp_df.iterrows():
+        pid = r["pdb_id"]
+        if pid in in_lbls:
+            tx, ty, ha = in_lbls[pid]
+            ax_in.annotate(pid, xy=(r["min_dist_3ik3_ile315_a"], r["min_dist_reported_myr_hotspot_a"]),
+                           xytext=(tx, ty), fontsize=5.1, fontweight="bold", color="#0f172a", ha=ha, va="center",
+                           arrowprops=dict(arrowstyle="-", color="#94a3b8", lw=0.35))
+    ax_in.set_xlim(2.05, 4.10)
+    ax_in.set_ylim(19.05, 23.25)
+    ax_in.set_xticks([2.5, 3.0, 3.5, 4.0])
+    ax_in.set_yticks([20, 21, 22, 23])
+    ax_in.tick_params(labelsize=5.0, length=2.0, pad=1.5)
+    ax_in.set_title("ATP Cluster Zoom (12 PDBs)", fontsize=5.4, fontweight="bold", pad=2)
+    for sp in ax_in.spines.values():
+        sp.set_visible(True)
+        sp.set_color("#64748b")
+        sp.set_linewidth(0.6)
+
     leg_4 = [
-        plt.Line2D([0], [0], marker="D", color="w", markerfacecolor=C_TEAL, markeredgecolor="black", ms=5.0, label="Myristoyl STAMP (n=7)"),
-        plt.Line2D([0], [0], marker="^", color="w", markerfacecolor=C_BLUE, markeredgecolor="black", ms=5.2, label="ATP T315I Crystal (n=5)"),
-        plt.Line2D([0], [0], marker="o", color="w", markerfacecolor=C_RED, markeredgecolor="black", ms=5.0, label="ATP WT Clash <3.0Å"),
-        plt.Line2D([0], [0], marker="o", color="w", markerfacecolor=C_AMBER, markeredgecolor="black", ms=5.0, label="ATP WT Clear ≥3.0Å"),
+        plt.Line2D([0], [0], marker="D", color="w", markerfacecolor=C_TEAL, markeredgecolor="black", ms=4.8, label="Myristoyl STAMP (n=7)"),
+        plt.Line2D([0], [0], marker="^", color="w", markerfacecolor=C_BLUE, markeredgecolor="black", ms=5.0, label="ATP T315I Crystal (n=5)"),
+        plt.Line2D([0], [0], marker="o", color="w", markerfacecolor=C_RED, markeredgecolor="black", ms=4.8, label="ATP WT Clash <3.0Å"),
+        plt.Line2D([0], [0], marker="o", color="w", markerfacecolor=C_AMBER, markeredgecolor="black", ms=4.8, label="ATP WT Clear ≥3.0Å"),
     ]
-    axA.legend(handles=leg_4, loc="center", bbox_to_anchor=(0.56, 0.49), frameon=True, framealpha=0.95, fontsize=5.75)
+    axA.legend(handles=leg_4, loc="center", bbox_to_anchor=(0.48, 0.45), frameon=True, framealpha=0.95, fontsize=5.65)
     axA.set_xlim(1.5, 26.5)
     axA.set_ylim(-0.4, 25.8)
     axA.set_xlabel("Min. Heavy-Atom Dist. to 3IK3 Gatekeeper Ile315 (Å)")
@@ -668,7 +706,7 @@ def make_fig4() -> None:
         ("8SSN (Asm1 A)", int(df_idx.loc["8SSN", "n_surf_lys_10_25a"]), C_TEAL, "1 (trunc. 63–507)"),
         ("8SSN (Asm2 B)", int(asm_idx.loc["8SSN_Asm2_ChainB", "n_surf_lys_10_25a"]), "#14b8a6", "2 (3 ≤30 Å)"),
         ("2FO0 (Myrist.)", int(df_idx.loc["2FO0", "n_surf_lys_10_25a"]), C_TEAL, "2 (K508/K467)"),
-        ("1OPK (Full Myr.)", int(df_idx.loc["1OPK", "n_surf_lys_10_25a"]), C_GREEN, "4 (K512/508/404/467)"),
+        ("1OPK (Autoinhib.)", int(df_idx.loc["1OPK", "n_surf_lys_10_25a"]), C_GREEN, "4 (K512/508/404/467)"),
         ("2GQG (Dasat.)", int(df_idx.loc["2GQG", "n_surf_lys_10_25a"]), C_BLUE, "3"),
         ("9YUB (Relcob.)", int(df_idx.loc["9YUB", "n_surf_lys_10_25a"]), C_BLUE, "4 (8 ≤30 Å)"),
         ("2HYY (Imat.)", int(df_idx.loc["2HYY", "n_surf_lys_10_25a"]), C_BLUE, "6"),
@@ -810,13 +848,13 @@ def make_fig5() -> None:
         neutral = int(r["BasN_pH74"]) == 0
         if is_des:
             col = C_TEAL if neutral else C_AMBER
-            mk, sz = ("*", 82)
+            mk, sz = ("*", 36)
         elif is_pub:
             col = C_PURPLE
-            mk, sz = ("P", 56)
+            mk, sz = ("P", 48)
         else:
             col = C_BLUE if neutral else C_RED
-            mk, sz = ("D" if r["Pocket"] == "Myristoyl_STAMP" else "o", 42)
+            mk, sz = ("D" if r["Pocket"] == "Myristoyl_STAMP" else "o", 38)
         axA.scatter([r["TPSA_A2"]], [r["AbbVie_MPS"]], color=col, marker=mk, s=sz, edgecolor="black", lw=0.45, zorder=4)
 
     ann_5 = {
@@ -847,11 +885,11 @@ def make_fig5() -> None:
 
     leg_5 = [
         plt.Line2D([0], [0], marker="D", color="w", markerfacecolor=C_BLUE, markeredgecolor="black", ms=5.0, label="Neutral STAMP TKI (BasN=0)"),
-        plt.Line2D([0], [0], marker="o", color="w", markerfacecolor=C_BLUE, markeredgecolor="black", ms=5.0, label="Neutral ATP TKI (BasN=0)"),
+        plt.Line2D([0], [0], marker="o", color="w", markerfacecolor=C_BLUE, markeredgecolor="black", ms=5.0, label="Neutral ATP TKI (Nilotinib, BasN=0)"),
         plt.Line2D([0], [0], marker="o", color="w", markerfacecolor=C_RED, markeredgecolor="black", ms=5.0, label="Basic ATP TKI (BasN=1)"),
         plt.Line2D([0], [0], marker="P", color="w", markerfacecolor=C_PURPLE, markeredgecolor="black", ms=5.2, label="Published PROTACs"),
-        plt.Line2D([0], [0], marker="*", color="w", markerfacecolor=C_TEAL, markeredgecolor="black", ms=7.2, label="ABL1-DEG-1..3 (STAMP, BasN=0)"),
-        plt.Line2D([0], [0], marker="*", color="w", markerfacecolor=C_AMBER, markeredgecolor="black", ms=7.2, label="ABL1-DEG-4..6 (ATP T315I, BasN=1)"),
+        plt.Line2D([0], [0], marker="*", color="w", markerfacecolor=C_TEAL, markeredgecolor="black", ms=6.8, label="ABL1-DEG-1..3 (STAMP, BasN=0)"),
+        plt.Line2D([0], [0], marker="*", color="w", markerfacecolor=C_AMBER, markeredgecolor="black", ms=6.8, label="ABL1-DEG-4..6 (ATP T315I, BasN=1)"),
     ]
     axA.legend(handles=leg_5, loc="upper left", frameon=True, framealpha=0.95, fontsize=5.65, ncol=2, columnspacing=0.65)
     axA.set_xlim(60, 244)

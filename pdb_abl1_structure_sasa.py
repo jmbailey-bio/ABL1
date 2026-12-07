@@ -3,9 +3,9 @@
 of ABL1 (UniProt P00519-1 / P00519-2) & Dynamic gemmi Biological-Assembly / Lattice SASA.
 
 Computes directly from 19 experimental RCSB PDB mmCIF structures (15 human P00519 + 4 murine
-P00520 complexes including full-length autoinhibited 1OPK, ponatinib WT/T315I 3OXZ/3IK3, and
-GNF-2 3K5V, explicitly annotated by species/UniProt accession and exact resolved kinase-domain
-sequence identity over canonical 1a residues 235-510):
+P00520 complexes including engineered D363N autoinhibited SH3-SH2-KD fragment 1OPK, ponatinib
+WT/T315I 3OXZ/3IK3, and GNF-2 3K5V, explicitly annotated by species/UniProt accession and exact
+resolved kinase-domain sequence identity over canonical 1a residues 235-510):
   1. Programmatic hinge-motif alignment ('TEFMT' / 'IEFMT' -> canonical isoform 1a T315/I315)
      eliminating all isoform 1a (P00519-1) vs isoform 1b (P00519-2, +19 residue offset; e.g.,
      T315I = T334I, D363N = D382N, A337V = A356V, P465S = P484S, V468F = V487F, I502L = I521L)
@@ -28,7 +28,7 @@ sequence identity over canonical 1a residues 235-510):
   5. Observed-NZ (occ > 0.0) surface-lysine (BioAssembly-1 SC SASA >= 40 A^2) mapping within
      10-25 A and <= 30 A of each ligand's top exit atom, explicitly quantifying crystallographic
      NZ truncation (5MO4 disordered K508/K512 C-alpha distances) and construct truncation
-     (8SSN 63-507) versus full-length autoinhibited 1OPK (resolved K512, K508, K467).
+     (8SSN 63-507) versus autoinhibited SH3-SH2-KD construct 1OPK (64-512, engineered D363N; resolved K512, K508, K467).
 
 100% portable: uses Path(__file__).resolve().parent and .cache/pdb/.
 """
@@ -61,7 +61,7 @@ except Exception:
 STRUCTURES = [
     ("5MO4", "Human P00519",  "T315I+D363N", "Asciminib (STAMP) [+Nilotinib]", "AY7",   "Myristoyl_Allosteric", "STAMP Allosteric + Type II Dual"),
     ("8SSN", "Human P00519",  "WT",          "Asciminib (STAMP) [+SKI]",       "AY7",   "Myristoyl_Allosteric", "STAMP Allosteric + Type I Dual"),
-    ("1OPK", "Murine P00520", "WT_SH3SH2",   "Myristate (Full Autoinhib) [+P16]", "MYR", "Myristoyl_Allosteric", "Endogenous Autoinhibited SH3-SH2-KD"),
+    ("1OPK", "Murine P00520", "D363N_SH3SH2","Myristate (Autoinhib SH3-SH2-KD) [+P16]", "MYR", "Myristoyl_Allosteric", "Endogenous Autoinhibited SH3-SH2-KD"),
     ("2FO0", "Human P00519",  "D363N_SH3SH2","Myristic Acid (Autoinhib) [+P16]","MYR",  "Myristoyl_Allosteric", "Endogenous Autoinhibited SH3-SH2-KD"),
     ("3K5V", "Murine P00520", "WT",          "GNF-2 (Allosteric) [+Imatinib]", "STJ",   "Myristoyl_Allosteric", "Allosteric Progenitor + Type II Dual"),
     ("6NPE", "Human P00519",  "WT",          "KWD (Myristoyl Activator) [+Ima]","KWD",  "Myristoyl_Allosteric", "Allosteric Activator + Type II Dual"),
@@ -871,7 +871,7 @@ def main() -> None:
         audit_assembly_variant("6NPE", loaded["6NPE"]["st"], "KWD", "STI", 0, "6NPE_SingleChain_PolyOnly", False),
         audit_assembly_variant("2V7A", loaded["2V7A"]["st"], "627", None, 0, "2V7A_Asm1_WithMG", True),
         audit_assembly_variant("2V7A", loaded["2V7A"]["st"], "627", None, 0, "2V7A_SingleChain_NoMG", False),
-        audit_assembly_variant("1OPK", loaded["1OPK"]["st"], "MYR", "P16", 0, "1OPK_Asm1_FullAutoinhib", True),
+        audit_assembly_variant("1OPK", loaded["1OPK"]["st"], "MYR", "P16", 0, "1OPK_Asm1_Autoinhib_D363N", True),
         audit_assembly_variant("5MO4", loaded["5MO4"]["st"], "AY7", "NIL", 0, "5MO4_Asm1_ChainA", True),
     ]
 

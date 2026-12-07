@@ -5,9 +5,9 @@ pdb_id,species_uniprot,variant_1a,drug_label,lig_ccd,pocket_role,exit_rank,atom_
 8SSN,Human P00519,WT,Asciminib (STAMP) [+SKI],AY7,Myristoyl_Allosteric,1,O23,O,129.46,41.52,2.68,-38.84
 8SSN,Human P00519,WT,Asciminib (STAMP) [+SKI],AY7,Myristoyl_Allosteric,2,C8,C,104.15,23.4,23.4,0.0
 8SSN,Human P00519,WT,Asciminib (STAMP) [+SKI],AY7,Myristoyl_Allosteric,3,C5,C,114.88,19.62,5.28,-14.34
-1OPK,Murine P00520,WT_SH3SH2,Myristate (Full Autoinhib) [+P16],MYR,Myristoyl_Allosteric,1,O1,O,67.02,45.54,45.54,0.0
-1OPK,Murine P00520,WT_SH3SH2,Myristate (Full Autoinhib) [+P16],MYR,Myristoyl_Allosteric,2,O2,O,66.7,40.85,40.85,0.0
-1OPK,Murine P00520,WT_SH3SH2,Myristate (Full Autoinhib) [+P16],MYR,Myristoyl_Allosteric,3,C3,C,60.13,26.42,26.42,0.0
+1OPK,Murine P00520,D363N_SH3SH2,Myristate (Autoinhib SH3-SH2-KD) [+P16],MYR,Myristoyl_Allosteric,1,O1,O,67.02,45.54,45.54,0.0
+1OPK,Murine P00520,D363N_SH3SH2,Myristate (Autoinhib SH3-SH2-KD) [+P16],MYR,Myristoyl_Allosteric,2,O2,O,66.7,40.85,40.85,0.0
+1OPK,Murine P00520,D363N_SH3SH2,Myristate (Autoinhib SH3-SH2-KD) [+P16],MYR,Myristoyl_Allosteric,3,C3,C,60.13,26.42,26.42,0.0
 2FO0,Human P00519,D363N_SH3SH2,Myristic Acid (Autoinhib) [+P16],MYR,Myristoyl_Allosteric,1,O1,O,77.49,53.57,53.57,0.0
 2FO0,Human P00519,D363N_SH3SH2,Myristic Acid (Autoinhib) [+P16],MYR,Myristoyl_Allosteric,2,C1,C,76.12,23.4,23.4,0.0
 2FO0,Human P00519,D363N_SH3SH2,Myristic Acid (Autoinhib) [+P16],MYR,Myristoyl_Allosteric,3,C2,C,74.44,21.13,21.13,0.0
