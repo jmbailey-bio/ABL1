@@ -1,105 +1,112 @@
-pdb_id,drug_label,pocket_role,canon_1a_lys,canon_1b_lys,pdb_resnum,nz_occ,nz_bfactor,dist_to_top_exit_a,in_10_25a_window,sc_sasa_mono_a2,sc_sasa_lattice_a2,lattice_delta_sasa_a2,nz_sasa_mono_a2
-5MO4,Asciminib (STAMP) [+Nilotinib],Myristoyl_Allosteric,K467,K486,486,1.0,84.6,24.71,True,99.04,64.13,-34.92,27.34
-8SSN,Asciminib (STAMP) [+SKI],Myristoyl_Allosteric,K467,K486,486,1.0,124.03,19.36,True,62.19,62.19,0.0,11.62
-2FO0,Myristic Acid (Autoinhib) [+P16],Myristoyl_Allosteric,K467,K486,486,1.0,49.08,23.9,True,107.11,85.97,-21.15,51.26
-2FO0,Myristic Acid (Autoinhib) [+P16],Myristoyl_Allosteric,K508,K527,527,1.0,73.92,19.78,True,115.26,115.26,0.0,38.28
-3K5V,GNF-2 (Allosteric) [+Imatinib],Myristoyl_Allosteric,K467,K486,486,1.0,40.67,22.9,True,102.59,88.23,-14.35,51.26
-3K5V,GNF-2 (Allosteric) [+Imatinib],Myristoyl_Allosteric,K508,K527,527,1.0,44.89,18.78,True,124.8,109.71,-15.1,55.36
-6NPE,KWD (Myristoyl Activator) [+Ima],Myristoyl_Allosteric,K467,K486,486,1.0,74.41,20.65,True,129.62,128.11,-1.51,52.63
-2HYY,Imatinib (FDA 1st-gen),Orthosteric_ATP,K247,K266,247,1.0,75.75,23.6,True,63.87,63.87,0.0,38.96
-2HYY,Imatinib (FDA 1st-gen),Orthosteric_ATP,K271,K290,271,1.0,63.03,11.38,True,41.64,41.64,0.0,20.5
-2HYY,Imatinib (FDA 1st-gen),Orthosteric_ATP,K291,K310,291,1.0,55.29,16.74,True,58.94,58.94,0.0,35.54
-2HYY,Imatinib (FDA 1st-gen),Orthosteric_ATP,K400,K419,400,1.0,61.69,18.12,True,59.3,50.99,-8.3,32.12
-2HYY,Imatinib (FDA 1st-gen),Orthosteric_ATP,K415,K434,415,1.0,61.56,17.98,True,114.85,114.85,0.0,56.73
-2HYY,Imatinib (FDA 1st-gen),Orthosteric_ATP,K419,K438,419,1.0,31.05,17.29,True,43.93,42.49,-1.44,12.99
-3CS9,Nilotinib (FDA 2nd-gen),Orthosteric_ATP,K234,K253,234,1.0,58.42,18.48,True,135.04,125.98,-9.06,51.26
-3CS9,Nilotinib (FDA 2nd-gen),Orthosteric_ATP,K245,K264,245,1.0,61.39,28.74,False,79.93,38.22,-41.71,36.91
-3CS9,Nilotinib (FDA 2nd-gen),Orthosteric_ATP,K247,K266,247,1.0,62.87,21.03,True,67.46,67.46,0.0,33.49
-3CS9,Nilotinib (FDA 2nd-gen),Orthosteric_ATP,K263,K282,263,1.0,66.7,26.12,False,80.03,74.75,-5.28,28.71
-3CS9,Nilotinib (FDA 2nd-gen),Orthosteric_ATP,K271,K290,271,1.0,44.53,8.8,False,41.24,41.24,0.0,17.09
-3CS9,Nilotinib (FDA 2nd-gen),Orthosteric_ATP,K274,K293,274,1.0,64.64,15.91,True,80.74,80.74,0.0,21.87
-3CS9,Nilotinib (FDA 2nd-gen),Orthosteric_ATP,K285,K304,285,1.0,32.66,5.32,False,122.18,19.52,-102.66,58.78
-3CS9,Nilotinib (FDA 2nd-gen),Orthosteric_ATP,K294,K313,294,1.0,53.47,17.5,True,110.75,92.64,-18.11,16.4
-3CS9,Nilotinib (FDA 2nd-gen),Orthosteric_ATP,K356,K375,356,1.0,58.35,23.13,True,118.62,118.62,0.0,56.73
-3CS9,Nilotinib (FDA 2nd-gen),Orthosteric_ATP,K357,K376,357,1.0,53.7,14.89,True,72.54,72.54,0.0,49.89
-3CS9,Nilotinib (FDA 2nd-gen),Orthosteric_ATP,K400,K419,400,1.0,50.34,19.66,True,77.41,77.41,0.0,32.12
-3CS9,Nilotinib (FDA 2nd-gen),Orthosteric_ATP,K415,K434,415,1.0,53.54,21.41,True,102.93,102.93,0.0,33.49
-3CS9,Nilotinib (FDA 2nd-gen),Orthosteric_ATP,K419,K438,419,1.0,44.18,22.52,True,50.94,50.94,0.0,10.94
-3OXZ,Ponatinib (FDA 3rd-gen WT),Orthosteric_ATP,K234,K253,234,1.0,38.58,20.69,True,110.38,110.38,0.0,41.69
-3OXZ,Ponatinib (FDA 3rd-gen WT),Orthosteric_ATP,K247,K266,247,1.0,36.78,23.1,True,61.77,61.77,0.0,30.07
-3OXZ,Ponatinib (FDA 3rd-gen WT),Orthosteric_ATP,K285,K304,285,1.0,45.04,7.69,False,109.07,96.24,-12.83,25.29
-3OXZ,Ponatinib (FDA 3rd-gen WT),Orthosteric_ATP,K291,K310,291,1.0,24.13,17.24,True,48.33,48.33,0.0,28.71
-3OXZ,Ponatinib (FDA 3rd-gen WT),Orthosteric_ATP,K400,K419,400,1.0,66.56,19.76,True,110.13,104.67,-5.47,51.26
-3OXZ,Ponatinib (FDA 3rd-gen WT),Orthosteric_ATP,K415,K434,415,1.0,37.64,15.44,True,131.99,56.01,-75.98,58.78
-3OXZ,Ponatinib (FDA 3rd-gen WT),Orthosteric_ATP,K419,K438,419,1.0,30.88,17.55,True,45.16,45.16,0.0,15.72
-3IK3,Ponatinib (FDA 3rd-gen T315I),Orthosteric_ATP,K234,K253,234,1.0,21.89,21.77,True,119.3,88.79,-30.52,57.41
-3IK3,Ponatinib (FDA 3rd-gen T315I),Orthosteric_ATP,K247,K266,247,1.0,30.49,22.59,True,52.39,52.39,0.0,25.97
-3IK3,Ponatinib (FDA 3rd-gen T315I),Orthosteric_ATP,K274,K293,274,1.0,39.13,25.92,False,122.03,122.03,0.0,45.79
-3IK3,Ponatinib (FDA 3rd-gen T315I),Orthosteric_ATP,K285,K304,285,1.0,26.68,6.2,False,110.92,100.59,-10.32,43.74
-3IK3,Ponatinib (FDA 3rd-gen T315I),Orthosteric_ATP,K291,K310,291,1.0,11.53,17.22,True,47.01,47.01,0.0,34.17
-3IK3,Ponatinib (FDA 3rd-gen T315I),Orthosteric_ATP,K294,K313,294,1.0,32.64,18.31,True,103.71,97.42,-6.29,25.97
-3IK3,Ponatinib (FDA 3rd-gen T315I),Orthosteric_ATP,K356,K375,356,1.0,34.77,20.4,True,140.44,140.44,0.0,57.41
-3IK3,Ponatinib (FDA 3rd-gen T315I),Orthosteric_ATP,K357,K376,357,1.0,29.92,13.6,True,58.96,58.96,0.0,13.67
-3IK3,Ponatinib (FDA 3rd-gen T315I),Orthosteric_ATP,K400,K419,400,1.0,40.11,18.9,True,94.38,94.38,0.0,43.06
-3IK3,Ponatinib (FDA 3rd-gen T315I),Orthosteric_ATP,K415,K434,415,1.0,16.96,16.82,True,111.43,51.45,-59.98,53.31
-3IK3,Ponatinib (FDA 3rd-gen T315I),Orthosteric_ATP,K419,K438,419,1.0,13.92,17.57,True,44.15,44.15,0.0,10.94
-3QRI,Rebastinib (Switch-Ctrl WT),Orthosteric_ATP,K234,K253,234,1.0,40.13,17.62,True,114.0,101.38,-12.62,28.71
-3QRI,Rebastinib (Switch-Ctrl WT),Orthosteric_ATP,K245,K264,245,1.0,48.13,26.47,False,81.44,81.44,0.0,36.91
-3QRI,Rebastinib (Switch-Ctrl WT),Orthosteric_ATP,K247,K266,247,1.0,46.09,18.88,True,67.17,64.44,-2.73,36.23
-3QRI,Rebastinib (Switch-Ctrl WT),Orthosteric_ATP,K262,K281,262,1.0,51.83,27.63,False,89.6,89.6,0.0,38.28
-3QRI,Rebastinib (Switch-Ctrl WT),Orthosteric_ATP,K263,K282,263,1.0,52.99,26.49,False,91.65,79.72,-11.93,40.33
-3QRI,Rebastinib (Switch-Ctrl WT),Orthosteric_ATP,K285,K304,285,1.0,38.66,9.82,False,117.28,96.42,-20.86,47.84
-3QRI,Rebastinib (Switch-Ctrl WT),Orthosteric_ATP,K291,K310,291,1.0,32.56,12.71,True,42.29,42.29,0.0,28.71
-3QRI,Rebastinib (Switch-Ctrl WT),Orthosteric_ATP,K294,K313,294,1.0,37.62,19.8,True,152.44,129.29,-23.15,58.1
-3QRI,Rebastinib (Switch-Ctrl WT),Orthosteric_ATP,K356,K375,356,1.0,31.25,22.35,True,116.09,113.82,-2.26,37.59
-3QRI,Rebastinib (Switch-Ctrl WT),Orthosteric_ATP,K357,K376,357,1.0,33.25,14.43,True,68.68,68.68,0.0,36.23
-3QRI,Rebastinib (Switch-Ctrl WT),Orthosteric_ATP,K400,K419,400,1.0,30.86,15.96,True,94.81,40.37,-54.44,38.96
-3QRI,Rebastinib (Switch-Ctrl WT),Orthosteric_ATP,K415,K434,415,1.0,39.68,20.94,True,116.2,116.2,0.0,43.74
-3QRI,Rebastinib (Switch-Ctrl WT),Orthosteric_ATP,K419,K438,419,1.0,27.21,23.52,True,51.05,51.05,0.0,17.09
-3QRJ,Rebastinib (Switch-Ctrl T315I),Orthosteric_ATP,K234,K253,234,1.0,32.3,19.85,True,144.45,133.13,-11.32,47.84
-3QRJ,Rebastinib (Switch-Ctrl T315I),Orthosteric_ATP,K245,K264,245,1.0,37.34,25.11,False,58.46,58.46,0.0,18.45
-3QRJ,Rebastinib (Switch-Ctrl T315I),Orthosteric_ATP,K247,K266,247,1.0,33.32,18.37,True,61.33,51.34,-10.0,19.82
-3QRJ,Rebastinib (Switch-Ctrl T315I),Orthosteric_ATP,K262,K281,262,1.0,36.04,28.89,False,92.73,91.98,-0.75,44.43
-3QRJ,Rebastinib (Switch-Ctrl T315I),Orthosteric_ATP,K285,K304,285,0.5,25.21,8.78,False,138.93,109.52,-29.41,57.41
-3QRJ,Rebastinib (Switch-Ctrl T315I),Orthosteric_ATP,K291,K310,291,1.0,32.27,13.11,True,69.59,69.59,0.0,49.21
-3QRJ,Rebastinib (Switch-Ctrl T315I),Orthosteric_ATP,K356,K375,356,1.0,28.57,21.5,True,124.4,113.47,-10.94,51.95
-3QRJ,Rebastinib (Switch-Ctrl T315I),Orthosteric_ATP,K357,K376,357,1.0,27.8,14.6,True,61.52,61.52,0.0,25.29
-3QRJ,Rebastinib (Switch-Ctrl T315I),Orthosteric_ATP,K400,K419,400,1.0,12.9,16.18,True,91.79,39.55,-52.25,38.96
-3QRJ,Rebastinib (Switch-Ctrl T315I),Orthosteric_ATP,K419,K438,419,0.5,9.58,24.3,True,50.37,41.48,-8.89,16.4
-2GQG,Dasatinib (FDA 2nd-gen),Orthosteric_ATP,K245,K264,245,1.0,60.35,14.29,True,83.82,83.82,0.0,43.06
-2GQG,Dasatinib (FDA 2nd-gen),Orthosteric_ATP,K247,K266,247,1.0,62.23,17.45,True,87.78,87.78,0.0,48.53
-2GQG,Dasatinib (FDA 2nd-gen),Orthosteric_ATP,K262,K281,262,1.0,57.11,25.07,False,92.12,92.12,0.0,43.06
-2GQG,Dasatinib (FDA 2nd-gen),Orthosteric_ATP,K263,K282,263,1.0,62.0,29.12,False,102.77,78.06,-24.71,56.73
-2GQG,Dasatinib (FDA 2nd-gen),Orthosteric_ATP,K274,K293,274,1.0,74.6,22.46,True,106.43,106.43,0.0,50.58
-2GQG,Dasatinib (FDA 2nd-gen),Orthosteric_ATP,K294,K313,294,1.0,34.52,25.88,False,137.02,90.87,-46.15,54.0
-3UE4,Bosutinib (FDA 2nd-gen),Orthosteric_ATP,K245,K264,245,1.0,26.68,15.01,True,80.63,12.37,-68.25,51.95
-3UE4,Bosutinib (FDA 2nd-gen),Orthosteric_ATP,K247,K266,247,1.0,63.53,18.72,True,80.64,79.13,-1.51,30.07
-3UE4,Bosutinib (FDA 2nd-gen),Orthosteric_ATP,K262,K281,262,1.0,26.94,26.8,False,81.58,10.61,-70.97,35.54
-3UE4,Bosutinib (FDA 2nd-gen),Orthosteric_ATP,K274,K293,274,1.0,77.78,24.52,True,110.12,110.12,0.0,36.91
-3UE4,Bosutinib (FDA 2nd-gen),Orthosteric_ATP,K294,K313,294,1.0,57.6,28.92,False,133.25,133.25,0.0,54.0
-4WA9,Axitinib (Type I WT),Orthosteric_ATP,K245,K264,245,1.0,53.4,12.91,True,68.25,10.57,-57.69,40.33
-4WA9,Axitinib (Type I WT),Orthosteric_ATP,K247,K266,247,1.0,79.41,10.86,True,100.38,62.08,-38.3,36.23
-4WA9,Axitinib (Type I WT),Orthosteric_ATP,K262,K281,262,1.0,36.04,22.56,True,84.89,16.22,-68.67,32.81
-4WA9,Axitinib (Type I WT),Orthosteric_ATP,K263,K282,263,1.0,64.11,25.39,False,85.78,69.18,-16.6,31.44
-4WA9,Axitinib (Type I WT),Orthosteric_ATP,K294,K313,294,1.0,70.0,22.54,True,126.44,103.74,-22.7,39.64
-4WA9,Axitinib (Type I WT),Orthosteric_ATP,K400,K419,400,1.0,95.59,25.39,False,144.38,144.38,0.0,48.53
-4TWP,Axitinib (Type I T315I),Orthosteric_ATP,K234,K253,234,1.0,73.49,27.53,False,130.51,130.51,0.0,51.26
-4TWP,Axitinib (Type I T315I),Orthosteric_ATP,K245,K264,245,1.0,60.27,12.9,True,84.47,22.98,-61.49,51.26
-4TWP,Axitinib (Type I T315I),Orthosteric_ATP,K247,K266,247,1.0,70.98,14.94,True,48.6,48.6,0.0,11.62
-4TWP,Axitinib (Type I T315I),Orthosteric_ATP,K262,K281,262,1.0,58.09,22.57,True,83.41,14.92,-68.48,25.29
-4TWP,Axitinib (Type I T315I),Orthosteric_ATP,K263,K282,263,1.0,73.87,26.1,False,90.07,62.1,-27.97,41.01
-4TWP,Axitinib (Type I T315I),Orthosteric_ATP,K294,K313,294,1.0,66.2,23.21,True,131.72,109.71,-22.01,39.64
-4TWP,Axitinib (Type I T315I),Orthosteric_ATP,K357,K376,357,1.0,57.85,29.27,False,63.17,63.17,0.0,23.92
-2V7A,Danusertib (PHA-739358 T315I),Orthosteric_ATP,K245,K264,245,1.0,24.72,15.75,True,77.14,13.06,-64.08,49.21
-2V7A,Danusertib (PHA-739358 T315I),Orthosteric_ATP,K247,K266,247,1.0,38.9,17.8,True,120.89,70.93,-49.95,56.73
-2V7A,Danusertib (PHA-739358 T315I),Orthosteric_ATP,K262,K281,262,1.0,31.61,27.12,False,88.23,13.95,-74.28,36.91
-2V7A,Danusertib (PHA-739358 T315I),Orthosteric_ATP,K274,K293,274,1.0,56.39,24.32,True,99.5,93.67,-5.82,51.95
-2V7A,Danusertib (PHA-739358 T315I),Orthosteric_ATP,K294,K313,294,1.0,39.78,27.02,False,136.59,121.13,-15.46,58.1
-9YUB,Relcobatinib (2026 T315I),Orthosteric_ATP,K234,K253,234,1.0,47.03,28.31,False,135.72,43.79,-91.94,51.95
-9YUB,Relcobatinib (2026 T315I),Orthosteric_ATP,K245,K264,245,1.0,73.22,9.65,False,70.45,64.15,-6.29,41.01
-9YUB,Relcobatinib (2026 T315I),Orthosteric_ATP,K247,K266,247,1.0,60.12,15.48,True,61.02,61.02,0.0,30.07
-9YUB,Relcobatinib (2026 T315I),Orthosteric_ATP,K262,K281,262,1.0,61.53,23.11,True,123.54,121.48,-2.05,45.79
-9YUB,Relcobatinib (2026 T315I),Orthosteric_ATP,K263,K282,263,1.0,76.85,25.98,False,103.81,18.8,-85.01,54.0
-9YUB,Relcobatinib (2026 T315I),Orthosteric_ATP,K294,K313,294,1.0,40.77,22.12,True,121.24,37.07,-84.17,53.31
-9YUB,Relcobatinib (2026 T315I),Orthosteric_ATP,K357,K376,357,1.0,40.8,28.65,False,59.18,59.18,0.0,25.97
-9YUB,Relcobatinib (2026 T315I),Orthosteric_ATP,K404,K423,404,1.0,68.23,23.27,True,50.17,27.61,-22.56,32.81
+pdb_id,assembly_chain,drug_label,pocket_role,canon_1a_lys,canon_1b_lys,pdb_resnum,nz_occ,nz_bfactor,dist_to_top_exit_a,in_10_25a_window,sc_sasa_bioasm_a2,sc_sasa_lattice_a2,lattice_delta_sasa_a2,nz_sasa_bioasm_a2
+5MO4,A1,Asciminib (STAMP) [+Nilotinib],Myristoyl_Allosteric,K467,K486,486,1.0,84.6,24.71,True,99.04,64.13,-34.92,27.34
+8SSN,A1,Asciminib (STAMP) [+SKI],Myristoyl_Allosteric,K467,K486,486,1.0,124.03,19.36,True,62.19,62.19,0.0,11.62
+1OPK,A1,Myristate (Full Autoinhib) [+P16],Myristoyl_Allosteric,K404,K423,423,1.0,28.0,22.53,True,41.97,26.9,-15.07,24.61
+1OPK,A1,Myristate (Full Autoinhib) [+P16],Myristoyl_Allosteric,K467,K486,486,1.0,44.57,23.4,True,116.64,94.48,-22.16,54.0
+1OPK,A1,Myristate (Full Autoinhib) [+P16],Myristoyl_Allosteric,K508,K527,527,1.0,60.76,18.11,True,104.45,101.03,-3.42,47.84
+1OPK,A1,Myristate (Full Autoinhib) [+P16],Myristoyl_Allosteric,K512,K531,531,1.0,74.63,16.31,True,130.16,130.16,0.0,54.68
+2FO0,A1,Myristic Acid (Autoinhib) [+P16],Myristoyl_Allosteric,K467,K486,486,1.0,49.08,23.9,True,107.11,85.97,-21.15,51.26
+2FO0,A1,Myristic Acid (Autoinhib) [+P16],Myristoyl_Allosteric,K508,K527,527,1.0,73.92,19.78,True,115.26,115.26,0.0,38.28
+3K5V,A1,GNF-2 (Allosteric) [+Imatinib],Myristoyl_Allosteric,K467,K486,486,1.0,40.67,22.9,True,102.59,88.23,-14.35,51.26
+3K5V,A1,GNF-2 (Allosteric) [+Imatinib],Myristoyl_Allosteric,K508,K527,527,1.0,44.89,18.78,True,124.8,109.71,-15.1,55.36
+6NPE,A1,KWD (Myristoyl Activator) [+Ima],Myristoyl_Allosteric,K467,K486,486,1.0,74.41,20.65,True,129.62,128.11,-1.51,52.63
+2HYY,A1,Imatinib (FDA 1st-gen),Orthosteric_ATP,K247,K266,247,1.0,75.75,23.6,True,63.87,63.87,0.0,38.96
+2HYY,A1,Imatinib (FDA 1st-gen),Orthosteric_ATP,K271,K290,271,1.0,63.03,11.38,True,41.64,41.64,0.0,20.5
+2HYY,A1,Imatinib (FDA 1st-gen),Orthosteric_ATP,K291,K310,291,1.0,55.29,16.74,True,58.94,58.94,0.0,35.54
+2HYY,A1,Imatinib (FDA 1st-gen),Orthosteric_ATP,K400,K419,400,1.0,61.69,18.12,True,59.3,50.99,-8.3,32.12
+2HYY,A1,Imatinib (FDA 1st-gen),Orthosteric_ATP,K415,K434,415,1.0,61.56,17.98,True,114.85,114.85,0.0,56.73
+2HYY,A1,Imatinib (FDA 1st-gen),Orthosteric_ATP,K419,K438,419,1.0,31.05,17.29,True,43.93,42.49,-1.44,12.99
+3CS9,A1,Nilotinib (FDA 2nd-gen),Orthosteric_ATP,K234,K253,234,1.0,58.42,18.48,True,135.04,125.98,-9.06,51.26
+3CS9,A1,Nilotinib (FDA 2nd-gen),Orthosteric_ATP,K245,K264,245,1.0,61.39,28.74,False,79.93,38.22,-41.71,36.91
+3CS9,A1,Nilotinib (FDA 2nd-gen),Orthosteric_ATP,K247,K266,247,1.0,62.87,21.03,True,67.46,67.46,0.0,33.49
+3CS9,A1,Nilotinib (FDA 2nd-gen),Orthosteric_ATP,K263,K282,263,1.0,66.7,26.12,False,80.03,74.75,-5.28,28.71
+3CS9,A1,Nilotinib (FDA 2nd-gen),Orthosteric_ATP,K271,K290,271,1.0,44.53,8.8,False,41.24,41.24,0.0,17.09
+3CS9,A1,Nilotinib (FDA 2nd-gen),Orthosteric_ATP,K274,K293,274,1.0,64.64,15.91,True,80.74,80.74,0.0,21.87
+3CS9,A1,Nilotinib (FDA 2nd-gen),Orthosteric_ATP,K285,K304,285,1.0,32.66,5.32,False,122.18,19.52,-102.66,58.78
+3CS9,A1,Nilotinib (FDA 2nd-gen),Orthosteric_ATP,K294,K313,294,1.0,53.47,17.5,True,110.75,92.64,-18.11,16.4
+3CS9,A1,Nilotinib (FDA 2nd-gen),Orthosteric_ATP,K356,K375,356,1.0,58.35,23.13,True,118.62,118.62,0.0,56.73
+3CS9,A1,Nilotinib (FDA 2nd-gen),Orthosteric_ATP,K357,K376,357,1.0,53.7,14.89,True,72.54,72.54,0.0,49.89
+3CS9,A1,Nilotinib (FDA 2nd-gen),Orthosteric_ATP,K400,K419,400,1.0,50.34,19.66,True,77.41,77.41,0.0,32.12
+3CS9,A1,Nilotinib (FDA 2nd-gen),Orthosteric_ATP,K415,K434,415,1.0,53.54,21.41,True,102.93,102.93,0.0,33.49
+3CS9,A1,Nilotinib (FDA 2nd-gen),Orthosteric_ATP,K419,K438,419,1.0,44.18,22.52,True,50.94,50.94,0.0,10.94
+3OXZ,A1,Ponatinib (FDA 3rd-gen WT),Orthosteric_ATP,K234,K253,234,1.0,38.58,20.69,True,110.38,110.38,0.0,41.69
+3OXZ,A1,Ponatinib (FDA 3rd-gen WT),Orthosteric_ATP,K247,K266,247,1.0,36.78,23.1,True,61.77,61.77,0.0,30.07
+3OXZ,A1,Ponatinib (FDA 3rd-gen WT),Orthosteric_ATP,K285,K304,285,1.0,45.04,7.69,False,109.07,96.24,-12.83,25.29
+3OXZ,A1,Ponatinib (FDA 3rd-gen WT),Orthosteric_ATP,K291,K310,291,1.0,24.13,17.24,True,48.33,48.33,0.0,28.71
+3OXZ,A1,Ponatinib (FDA 3rd-gen WT),Orthosteric_ATP,K400,K419,400,1.0,66.56,19.76,True,110.13,104.67,-5.47,51.26
+3OXZ,A1,Ponatinib (FDA 3rd-gen WT),Orthosteric_ATP,K415,K434,415,1.0,37.64,15.44,True,131.99,56.01,-75.98,58.78
+3OXZ,A1,Ponatinib (FDA 3rd-gen WT),Orthosteric_ATP,K419,K438,419,1.0,30.88,17.55,True,45.16,45.16,0.0,15.72
+3IK3,A1,Ponatinib (FDA 3rd-gen T315I),Orthosteric_ATP,K234,K253,234,1.0,21.89,21.77,True,119.3,88.79,-30.52,57.41
+3IK3,A1,Ponatinib (FDA 3rd-gen T315I),Orthosteric_ATP,K247,K266,247,1.0,30.49,22.59,True,52.39,52.39,0.0,25.97
+3IK3,A1,Ponatinib (FDA 3rd-gen T315I),Orthosteric_ATP,K274,K293,274,1.0,39.13,25.92,False,122.03,122.03,0.0,45.79
+3IK3,A1,Ponatinib (FDA 3rd-gen T315I),Orthosteric_ATP,K285,K304,285,1.0,26.68,6.2,False,110.92,100.59,-10.32,43.74
+3IK3,A1,Ponatinib (FDA 3rd-gen T315I),Orthosteric_ATP,K291,K310,291,1.0,11.53,17.22,True,47.01,47.01,0.0,34.17
+3IK3,A1,Ponatinib (FDA 3rd-gen T315I),Orthosteric_ATP,K294,K313,294,1.0,32.64,18.31,True,103.71,97.42,-6.29,25.97
+3IK3,A1,Ponatinib (FDA 3rd-gen T315I),Orthosteric_ATP,K356,K375,356,1.0,34.77,20.4,True,140.44,140.44,0.0,57.41
+3IK3,A1,Ponatinib (FDA 3rd-gen T315I),Orthosteric_ATP,K357,K376,357,1.0,29.92,13.6,True,58.96,58.96,0.0,13.67
+3IK3,A1,Ponatinib (FDA 3rd-gen T315I),Orthosteric_ATP,K400,K419,400,1.0,40.11,18.9,True,94.38,94.38,0.0,43.06
+3IK3,A1,Ponatinib (FDA 3rd-gen T315I),Orthosteric_ATP,K415,K434,415,1.0,16.96,16.82,True,111.43,51.45,-59.98,53.31
+3IK3,A1,Ponatinib (FDA 3rd-gen T315I),Orthosteric_ATP,K419,K438,419,1.0,13.92,17.57,True,44.15,44.15,0.0,10.94
+3QRI,A1,Rebastinib (Switch-Ctrl WT),Orthosteric_ATP,K234,K253,234,1.0,40.13,17.62,True,114.0,101.38,-12.62,28.71
+3QRI,A1,Rebastinib (Switch-Ctrl WT),Orthosteric_ATP,K245,K264,245,1.0,48.13,26.47,False,81.44,81.44,0.0,36.91
+3QRI,A1,Rebastinib (Switch-Ctrl WT),Orthosteric_ATP,K247,K266,247,1.0,46.09,18.88,True,67.17,64.44,-2.73,36.23
+3QRI,A1,Rebastinib (Switch-Ctrl WT),Orthosteric_ATP,K262,K281,262,1.0,51.83,27.63,False,89.6,89.6,0.0,38.28
+3QRI,A1,Rebastinib (Switch-Ctrl WT),Orthosteric_ATP,K263,K282,263,1.0,52.99,26.49,False,91.65,79.72,-11.93,40.33
+3QRI,A1,Rebastinib (Switch-Ctrl WT),Orthosteric_ATP,K285,K304,285,1.0,38.66,9.82,False,117.28,96.42,-20.86,47.84
+3QRI,A1,Rebastinib (Switch-Ctrl WT),Orthosteric_ATP,K291,K310,291,1.0,32.56,12.71,True,42.29,42.29,0.0,28.71
+3QRI,A1,Rebastinib (Switch-Ctrl WT),Orthosteric_ATP,K294,K313,294,1.0,37.62,19.8,True,152.44,129.29,-23.15,58.1
+3QRI,A1,Rebastinib (Switch-Ctrl WT),Orthosteric_ATP,K356,K375,356,1.0,31.25,22.35,True,116.09,113.82,-2.26,37.59
+3QRI,A1,Rebastinib (Switch-Ctrl WT),Orthosteric_ATP,K357,K376,357,1.0,33.25,14.43,True,68.68,68.68,0.0,36.23
+3QRI,A1,Rebastinib (Switch-Ctrl WT),Orthosteric_ATP,K400,K419,400,1.0,30.86,15.96,True,94.81,40.37,-54.44,38.96
+3QRI,A1,Rebastinib (Switch-Ctrl WT),Orthosteric_ATP,K415,K434,415,1.0,39.68,20.94,True,116.2,116.2,0.0,43.74
+3QRI,A1,Rebastinib (Switch-Ctrl WT),Orthosteric_ATP,K419,K438,419,1.0,27.21,23.52,True,51.05,51.05,0.0,17.09
+3QRJ,A1,Rebastinib (Switch-Ctrl T315I),Orthosteric_ATP,K234,K253,234,1.0,32.3,19.85,True,144.45,133.13,-11.32,47.84
+3QRJ,A1,Rebastinib (Switch-Ctrl T315I),Orthosteric_ATP,K245,K264,245,1.0,37.34,25.11,False,58.46,58.46,0.0,18.45
+3QRJ,A1,Rebastinib (Switch-Ctrl T315I),Orthosteric_ATP,K247,K266,247,1.0,33.32,18.37,True,61.33,51.34,-10.0,19.82
+3QRJ,A1,Rebastinib (Switch-Ctrl T315I),Orthosteric_ATP,K262,K281,262,1.0,36.04,28.89,False,92.73,91.98,-0.75,44.43
+3QRJ,A1,Rebastinib (Switch-Ctrl T315I),Orthosteric_ATP,K285,K304,285,0.5,25.21,8.78,False,138.93,109.52,-29.41,57.41
+3QRJ,A1,Rebastinib (Switch-Ctrl T315I),Orthosteric_ATP,K291,K310,291,1.0,32.27,13.11,True,69.59,69.59,0.0,49.21
+3QRJ,A1,Rebastinib (Switch-Ctrl T315I),Orthosteric_ATP,K356,K375,356,1.0,28.57,21.5,True,124.4,113.47,-10.94,51.95
+3QRJ,A1,Rebastinib (Switch-Ctrl T315I),Orthosteric_ATP,K357,K376,357,1.0,27.8,14.6,True,61.52,61.52,0.0,25.29
+3QRJ,A1,Rebastinib (Switch-Ctrl T315I),Orthosteric_ATP,K400,K419,400,1.0,12.9,16.18,True,91.79,39.55,-52.25,38.96
+3QRJ,A1,Rebastinib (Switch-Ctrl T315I),Orthosteric_ATP,K419,K438,419,0.5,9.58,24.3,True,50.37,41.48,-8.89,16.4
+2GQG,A1,Dasatinib (FDA 2nd-gen),Orthosteric_ATP,K245,K264,245,1.0,60.35,14.29,True,83.82,83.82,0.0,43.06
+2GQG,A1,Dasatinib (FDA 2nd-gen),Orthosteric_ATP,K247,K266,247,1.0,62.23,17.45,True,87.78,87.78,0.0,48.53
+2GQG,A1,Dasatinib (FDA 2nd-gen),Orthosteric_ATP,K262,K281,262,1.0,57.11,25.07,False,92.12,92.12,0.0,43.06
+2GQG,A1,Dasatinib (FDA 2nd-gen),Orthosteric_ATP,K263,K282,263,1.0,62.0,29.12,False,102.77,78.06,-24.71,56.73
+2GQG,A1,Dasatinib (FDA 2nd-gen),Orthosteric_ATP,K274,K293,274,1.0,74.6,22.46,True,106.43,106.43,0.0,50.58
+2GQG,A1,Dasatinib (FDA 2nd-gen),Orthosteric_ATP,K294,K313,294,1.0,34.52,25.88,False,137.02,90.87,-46.15,54.0
+3UE4,A1,Bosutinib (FDA 2nd-gen),Orthosteric_ATP,K245,K264,245,1.0,26.68,15.01,True,80.63,12.37,-68.25,51.95
+3UE4,A1,Bosutinib (FDA 2nd-gen),Orthosteric_ATP,K247,K266,247,1.0,63.53,18.72,True,80.64,79.13,-1.51,30.07
+3UE4,A1,Bosutinib (FDA 2nd-gen),Orthosteric_ATP,K262,K281,262,1.0,26.94,26.8,False,81.58,10.61,-70.97,35.54
+3UE4,A1,Bosutinib (FDA 2nd-gen),Orthosteric_ATP,K274,K293,274,1.0,77.78,24.52,True,110.12,110.12,0.0,36.91
+3UE4,A1,Bosutinib (FDA 2nd-gen),Orthosteric_ATP,K294,K313,294,1.0,57.6,28.92,False,133.25,133.25,0.0,54.0
+4WA9,B1,Axitinib (Type I WT),Orthosteric_ATP,K234,K253,234,1.0,73.89,29.43,False,133.57,133.57,0.0,58.1
+4WA9,B1,Axitinib (Type I WT),Orthosteric_ATP,K245,K264,245,1.0,77.56,13.48,True,78.52,78.52,0.0,28.71
+4WA9,B1,Axitinib (Type I WT),Orthosteric_ATP,K247,K266,247,1.0,69.28,13.78,True,65.66,56.13,-9.53,36.23
+4WA9,B1,Axitinib (Type I WT),Orthosteric_ATP,K262,K281,262,1.0,81.28,22.33,True,89.44,89.44,0.0,25.29
+4WA9,B1,Axitinib (Type I WT),Orthosteric_ATP,K263,K282,263,1.0,100.26,25.97,False,94.57,94.57,0.0,48.53
+4WA9,B1,Axitinib (Type I WT),Orthosteric_ATP,K274,K293,274,1.0,79.71,20.6,True,116.16,86.43,-29.73,36.91
+4WA9,B1,Axitinib (Type I WT),Orthosteric_ATP,K285,K304,285,1.0,76.22,29.41,False,120.09,120.09,0.0,49.89
+4WA9,B1,Axitinib (Type I WT),Orthosteric_ATP,K291,K310,291,1.0,47.92,26.45,False,44.51,44.51,0.0,21.87
+4WA9,B1,Axitinib (Type I WT),Orthosteric_ATP,K294,K313,294,1.0,70.4,22.73,True,130.1,130.1,0.0,33.49
+4TWP,A1,Axitinib (Type I T315I),Orthosteric_ATP,K234,K253,234,1.0,73.49,27.53,False,130.51,130.51,0.0,51.26
+4TWP,A1,Axitinib (Type I T315I),Orthosteric_ATP,K245,K264,245,1.0,60.27,12.9,True,84.47,22.98,-61.49,51.26
+4TWP,A1,Axitinib (Type I T315I),Orthosteric_ATP,K247,K266,247,1.0,70.98,14.94,True,48.6,48.6,0.0,11.62
+4TWP,A1,Axitinib (Type I T315I),Orthosteric_ATP,K262,K281,262,1.0,58.09,22.57,True,83.41,14.92,-68.48,25.29
+4TWP,A1,Axitinib (Type I T315I),Orthosteric_ATP,K263,K282,263,1.0,73.87,26.1,False,90.07,62.1,-27.97,41.01
+4TWP,A1,Axitinib (Type I T315I),Orthosteric_ATP,K294,K313,294,1.0,66.2,23.21,True,131.72,109.71,-22.01,39.64
+4TWP,A1,Axitinib (Type I T315I),Orthosteric_ATP,K357,K376,357,1.0,57.85,29.27,False,63.17,63.17,0.0,23.92
+2V7A,A1,Danusertib (PHA-739358 T315I),Orthosteric_ATP,K245,K264,245,1.0,24.72,15.75,True,77.14,13.06,-64.08,49.21
+2V7A,A1,Danusertib (PHA-739358 T315I),Orthosteric_ATP,K247,K266,247,1.0,38.9,17.8,True,120.89,70.93,-49.95,56.73
+2V7A,A1,Danusertib (PHA-739358 T315I),Orthosteric_ATP,K262,K281,262,1.0,31.61,27.12,False,88.23,13.95,-74.28,36.91
+2V7A,A1,Danusertib (PHA-739358 T315I),Orthosteric_ATP,K274,K293,274,1.0,56.39,24.32,True,99.5,93.67,-5.82,51.95
+2V7A,A1,Danusertib (PHA-739358 T315I),Orthosteric_ATP,K294,K313,294,1.0,39.78,27.02,False,136.59,121.13,-15.46,58.1
+9YUB,A1,Relcobatinib (ELVN-001 T315I),Orthosteric_ATP,K234,K253,234,1.0,47.03,28.31,False,135.72,43.79,-91.94,51.95
+9YUB,A1,Relcobatinib (ELVN-001 T315I),Orthosteric_ATP,K245,K264,245,1.0,73.22,9.65,False,70.45,64.15,-6.29,41.01
+9YUB,A1,Relcobatinib (ELVN-001 T315I),Orthosteric_ATP,K247,K266,247,1.0,60.12,15.48,True,61.02,61.02,0.0,30.07
+9YUB,A1,Relcobatinib (ELVN-001 T315I),Orthosteric_ATP,K262,K281,262,1.0,61.53,23.11,True,123.54,121.48,-2.05,45.79
+9YUB,A1,Relcobatinib (ELVN-001 T315I),Orthosteric_ATP,K263,K282,263,1.0,76.85,25.98,False,103.81,18.8,-85.01,54.0
+9YUB,A1,Relcobatinib (ELVN-001 T315I),Orthosteric_ATP,K294,K313,294,1.0,40.77,22.12,True,121.24,37.07,-84.17,53.31
+9YUB,A1,Relcobatinib (ELVN-001 T315I),Orthosteric_ATP,K357,K376,357,1.0,40.8,28.65,False,59.18,59.18,0.0,25.97
+9YUB,A1,Relcobatinib (ELVN-001 T315I),Orthosteric_ATP,K404,K423,404,1.0,68.23,23.27,True,50.17,27.61,-22.56,32.81

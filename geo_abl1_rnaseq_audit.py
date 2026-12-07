@@ -1,35 +1,34 @@
 #!/usr/bin/env python3
 """Pillar 2: Seven-Cohort Human NCBI GEO Bulk RNA-Seq Atlas & Verbatim CellGemma Calibration for ABL1 (BCR-ABL1).
 
-Uniformly reanalyzes 7 independent primary human bulk RNA-seq studies (11 time-matched contrasts)
-spanning orthosteric TKIs (imatinib, nilotinib, ponatinib), acquired TKI resistance (dasatinib,
-imatinib), breakpoint-selective BCR-ABL1 transcript/protein depletion (CRISPR-Cas13b on WT and
-T315I K-562, modeling catalytic + scaffolding elimination), and primary human CML CD34+ leukemic
-stem cells (LSCs):
-  1. GSE321679 (PMID: 42886793, 2026; log2-normalized counts): K-562 WT & T315I treated with
+Uniformly reanalyzes 7 independent primary human bulk RNA-seq studies (11 primary contrasts plus
+model-weighting and within-batch paired sensitivity audits) spanning orthosteric TKIs (imatinib,
+nilotinib, ponatinib), acquired TKI resistance (dasatinib, imatinib), breakpoint-selective
+BCR-ABL1 transcript depletion (CRISPR-Cas13b on WT and T315I K-562), and primary human CML
+CD34+ stem/progenitor populations:
+  1. GSE321679 (PMID: 42886793, 2026; deposited log2-CPM/voom): K-562 WT & T315I treated with
      imatinib vs DMSO (n=3 vs 3 each; T315I provides an internal gatekeeper-resistance negative
      control) AND breakpoint-selective CRISPR-Cas13b BCR-ABL1 silencing (T vs NT, n=3 vs 3 each,
-     bypassing T315I).
-  2. GSE275701 (PMID: 40447744, 2024; full-transcriptome TPM across 62,232 genes): K-562 imatinib
-     (n=3) vs time-matched control (n=3).
-  3. GSE279594 (PMID: 41764406, 2026; paired human Salmon NumReads across BAL08, TOM-1, SUP-B15,
-     BV-173 rep1/2): Ponatinib vs paired DMSO (n=5 pairs); full-library CPM denominator summed
-     across 100% of transcripts BEFORE ENST->HGNC mapping.
-  4. GSE218183 (PMID: 38246924, 2023; paired primary human CML CD34+ LSCs, n=3 patients; raw
+     bypassing T315I). Includes within-batch paired replicate sensitivity audit across batches 1-3.
+  2. GSE275701 (PMID: 40447744, 2024; deposited million-sum normalized TPM across 62,232 genes):
+     K-562 imatinib (n=3) vs time-matched 12 h control (n=3).
+  3. GSE279594 (PMID: 41764406, 2026; paired human Salmon NumReads across primary BAL08, TOM-1,
+     SUP-B15, and BV-173 rep1/2): Ponatinib vs paired DMSO. Primary analysis collapses the two
+     BV-173 pairs to equal biological-model weighting (n=4 independent biological models, df=3);
+     pair-level (n=5 pairs, df=4) sensitivity is exported alongside it.
+  4. GSE218183 (PMID: 38246924, 2024; paired primary human CML CD34+ LSCs, n=3 donors; raw
      integer Entrez counts): Time-matched nilotinib vs NDC at 24h AND 72h; full-library CPM
      denominator summed across 100% of raw features BEFORE Entrez->HGNC mapping.
-  5. GSE198576 (PMID: 36358672, 2022; paired primary human CML CD34+ LSCs, n=3 patients; raw
+  5. GSE198576 (PMID: 36358672, 2022; paired primary human CML CD34+ LSCs, n=3 donors; raw
      featureCounts across 58,884 GENCODE v31 genes): Imatinib monotherapy (IM0) vs untreated (UT);
      full-library CPM denominator across 100% of raw reads BEFORE ENSG->HGNC mapping.
-  6. GSE239677 (PMID: 37567965, 2023; raw featureCounts): Acquired dasatinib-resistant K-562
-     (10-200 nM, n=5) vs parental/DMSO K-562 (n=2); full-library CPM across 100% of raw reads.
-  7. GSE174800 (PMID: 34120146, 2021; raw counts): Acquired imatinib-resistant K-562 (Res(IM),
-     n=3) vs sensitive K-562 (Sen, n=3); full-library CPM across 100% of raw reads.
+  6. GSE239677 (PMID: 37567965, 2023; raw featureCounts): Longitudinal ~11-month escalating
+     dasatinib selection series (10-200 nM, 5 dose intermediates) vs naive/DMSO K-562 (n=2).
+  7. GSE174800 (PMID: 34120146, 2021; fractional deposited counts): Imatinib-resistant K-562
+     maintained on 1 uM imatinib (Res(IM), n=3) vs untreated sensitive K-562 (Sen, n=3).
 
-Separates genome-wide BH-FDR (FDR_q_global) from curated-panel BH-FDR (FDR_q_panel).
-Empirically calibrates ALL 5 verbatim archived CellGemma runs in cellgemma_abl1_predictions.json
-(asciminib, ponatinib [213-token early truncation + dangling '+'], dasatinib, abl1_crispr_ko
-[repeated -LY6G6C hallucination loop], gmb475_protac).
+Separates genome-wide BH-FDR (FDR_q_global) from curated 40-gene pathway BH-FDR (FDR_q_panel).
+Empirically calibrates ALL 5 verbatim archived CellGemma runs in cellgemma_abl1_predictions.json.
 
 100% portable: uses Path(__file__).resolve().parent and .cache/geo/.
 """
@@ -169,6 +168,7 @@ def run_de(
     min_mean_linear: float = 1.0,
     paired: bool = False,
     full_lib_sizes: pd.Series | None = None,
+    pair_model_groups: list[str] | None = None,
 ) -> tuple[pd.DataFrame, int]:
     """Uniform differential expression engine.
 
@@ -176,6 +176,10 @@ def run_de(
       - 'raw_counts': divide by full_lib_sizes (100% of raw deposited reads BEFORE mapping/filtering!) * 1e6 -> log2(CPM+1), filter mean CPM >= min_mean_linear
       - 'tpm': already linear TPM -> log2(TPM+1), filter mean TPM >= min_mean_linear
       - 'log2_already': already log2-CPM/voom -> no double-log; filter mean linear (2^x) >= min_mean_linear
+    pair_model_groups:
+      - When provided with paired=True, averages log2 expression values (and paired differences)
+        within each biological model label so replicated cell lines receive equal biological-model
+        weight rather than pseudoreplicated pair weight.
     """
     all_cols = case_cols + ctrl_cols
     mat = expr_df[all_cols].apply(pd.to_numeric, errors="coerce").fillna(0.0)
@@ -211,14 +215,29 @@ def run_de(
     c_vals = log2_f[case_cols].to_numpy(dtype=float)
     r_vals = log2_f[ctrl_cols].to_numpy(dtype=float)
 
-    mean_c = np.mean(c_vals, axis=1)
-    mean_r = np.mean(r_vals, axis=1)
-    log2fc = mean_c - mean_r
-
-    if paired and len(case_cols) == len(ctrl_cols):
-        t_stat, p_val = stats.ttest_rel(c_vals, r_vals, axis=1)
+    if paired and pair_model_groups is not None:
+        assert len(pair_model_groups) == len(case_cols) == len(ctrl_cols)
+        uniq_models = list(dict.fromkeys(pair_model_groups))
+        c_grp = np.column_stack([
+            np.mean(c_vals[:, [i for i, m in enumerate(pair_model_groups) if m == mdl]], axis=1)
+            for mdl in uniq_models
+        ])
+        r_grp = np.column_stack([
+            np.mean(r_vals[:, [i for i, m in enumerate(pair_model_groups) if m == mdl]], axis=1)
+            for mdl in uniq_models
+        ])
+        mean_c = np.mean(c_grp, axis=1)
+        mean_r = np.mean(r_grp, axis=1)
+        log2fc = mean_c - mean_r
+        t_stat, p_val = stats.ttest_rel(c_grp, r_grp, axis=1)
     else:
-        t_stat, p_val = stats.ttest_ind(c_vals, r_vals, axis=1, equal_var=False)
+        mean_c = np.mean(c_vals, axis=1)
+        mean_r = np.mean(r_vals, axis=1)
+        log2fc = mean_c - mean_r
+        if paired and len(case_cols) == len(ctrl_cols):
+            t_stat, p_val = stats.ttest_rel(c_vals, r_vals, axis=1)
+        else:
+            t_stat, p_val = stats.ttest_ind(c_vals, r_vals, axis=1, equal_var=False)
 
     p_clean = np.where(np.isfinite(p_val), np.clip(p_val, 1e-300, 1.0), 1.0)
     _, q_global, _, _ = multipletests(p_clean, method="fdr_bh")
@@ -248,6 +267,7 @@ def analyze_all_geo_cohorts() -> tuple[dict[str, pd.DataFrame], pd.DataFrame]:
         expected_vs_bcrabl_inh: str, norm_method: str,
         n_case: int, n_ctrl: int, de_df: pd.DataFrame,
         n_raw_features: int, n_mapped_before_filter: int,
+        paired_batch_fdr05: int | None = None,
     ) -> None:
         de_tables[cohort_id] = de_df
         n_tested = int(len(de_df))
@@ -268,6 +288,7 @@ def analyze_all_geo_cohorts() -> tuple[dict[str, pd.DataFrame], pd.DataFrame]:
             "Mapped_Genes_Before_Filter": n_mapped_before_filter,
             "Genes_Tested": n_tested,
             "DEGs_GlobalFDR_lt_0.05": n_fdr05,
+            "DEGs_WithinBatch_Paired_FDR05": paired_batch_fdr05,
             "DEGs_GlobalFDR_lt_0.05_AbsFC_ge_1": n_fdr05_fc1,
             "DEGs_NomP_lt_0.05_AbsFC_ge_0.5": n_p05_fc05,
             "SOCS2_Log2FC": clean_zero(de_df.loc["SOCS2", "Log2FC"], 4) if "SOCS2" in de_df.index else None,
@@ -303,8 +324,11 @@ def analyze_all_geo_cohorts() -> tuple[dict[str, pd.DataFrame], pd.DataFrame]:
         n_raw = int(len(df_s))
         df_s = df_s.dropna(subset=["SYMBOL"]).set_index("SYMBOL")
         de_s, n_map = run_de(df_s, ccols, rcols, mode="log2_already", min_mean_linear=1.0, paired=False)
+        de_s_paired, _ = run_de(df_s, ccols, rcols, mode="log2_already", min_mean_linear=1.0, paired=True)
+        n_paired_fdr05 = int((de_s_paired["FDR_q_global"] < 0.05).sum())
         register(cid, "GSE321679", "42886793", model, contrast, exp_dir,
-                 "Deposited log2-CPM/voom (no double-log)", 3, 3, de_s, n_raw, n_map)
+                 "Deposited log2-CPM/voom (no double-log); Welch primary + within-batch paired sensitivity",
+                 3, 3, de_s, n_raw, n_map, paired_batch_fdr05=n_paired_fdr05)
 
     # 2. GSE275701 (Independent K-562 imatinib vs control; exact 1,000,000 full-transcriptome TPM)
     df275_raw = pd.read_excel(CACHE_DIR / "GSE275701_K562_RNA-Seq.xlsx")
@@ -343,15 +367,29 @@ def analyze_all_geo_cohorts() -> tuple[dict[str, pd.DataFrame], pd.DataFrame]:
     df279 = pd.DataFrame(sf_cols).fillna(0.0)
     case_279 = [p[0] for p in pon_pairs]
     ctrl_279 = [p[2] for p in pon_pairs]
-    de_279, n_map_279 = run_de(
+    model_groups_279 = ["BAL08", "TOM-1", "SUP-B15", "BV-173", "BV-173"]
+    # Primary biological-model-weighted analysis: collapse duplicated BV-173 pairs to equal model weight (n=4 models, df=3)
+    de_279_model, n_map_279 = run_de(
+        df279, case_279, ctrl_279,
+        mode="raw_counts", min_mean_linear=1.0, paired=True,
+        full_lib_sizes=pd.Series(full_libs_279),
+        pair_model_groups=model_groups_279,
+    )
+    # Secondary pair-level sensitivity (treating all 5 treatment-control library pairs equally, df=4)
+    de_279_5pair, _ = run_de(
         df279, case_279, ctrl_279,
         mode="raw_counts", min_mean_linear=1.0, paired=True,
         full_lib_sizes=pd.Series(full_libs_279),
     )
     register(
         "GSE279594_PhALL_Ponatinib", "GSE279594", "41764406",
-        "Human Ph+ BCR-ABL1+ (BV-173, TOM-1, SUP-B15, BAL08)", "Ponatinib vs paired DMSO (5 pairs)", "Same",
-        "Full-library Salmon NumReads CPM (100% transcripts) -> log2(CPM+1), paired t", 5, 5, de_279, n_raw_279, n_map_279,
+        "Human Ph+ ALL (primary BAL08, TOM-1, SUP-B15, BV-173 avg)", "Ponatinib vs paired DMSO (4 biological models)", "Same",
+        "Full-library Salmon NumReads CPM -> log2(CPM+1), biological-model collapsed paired t (df=3)", 4, 4, de_279_model, n_raw_279, n_map_279,
+    )
+    register(
+        "GSE279594_PhALL_Ponatinib_5Pair_Sens", "GSE279594", "41764406",
+        "Human Ph+ ALL (BAL08, TOM-1, SUP-B15, BV-173 rep1+rep2)", "Ponatinib vs paired DMSO (5-pair sensitivity)", "SensitivityOnly",
+        "Full-library Salmon NumReads CPM -> log2(CPM+1), uncollapsed 5-pair sensitivity (df=4)", 5, 5, de_279_5pair, n_raw_279, n_map_279,
     )
 
     # 4. GSE218183 (Primary human CML CD34+ LSCs, n=3 patients: Nilotinib vs NDC at 24h AND 72h)
@@ -442,7 +480,7 @@ def analyze_all_geo_cohorts() -> tuple[dict[str, pd.DataFrame], pd.DataFrame]:
     )
     register(
         "GSE239677_K562_Dasatinib_Res", "GSE239677", "37567965",
-        "K-562 (dasatinib-resistant 10-200 nM vs DMSO/parental)", "Acquired dasatinib resistance vs parental", "Opposite",
+        "K-562 (~11-mo escalating dasatinib selection 10-200 nM vs naive/DMSO)", "Escalating dasatinib-resistance series vs naive/DMSO", "Opposite",
         "Full-library featureCounts CPM (100% reads) -> log2(CPM+1), Welch t", 5, 2, de_239, n_raw_239, n_map_239,
     )
 
@@ -460,8 +498,8 @@ def analyze_all_geo_cohorts() -> tuple[dict[str, pd.DataFrame], pd.DataFrame]:
     )
     register(
         "GSE174800_K562_Imatinib_Res", "GSE174800", "34120146",
-        "K-562 (imatinib-resistant 1 uM vs sensitive)", "Acquired imatinib resistance vs sensitive", "Opposite",
-        "Full-library raw CPM (100% reads) -> log2(CPM+1), Welch t", 3, 3, de_174, n_raw_174, n_map_174,
+        "K-562 (imatinib-resistant maintained on 1 uM IM vs untreated sensitive)", "Imatinib-maintained resistance vs untreated sensitive", "Opposite",
+        "Deposited fractional counts -> full-sum CPM -> log2(CPM+1), Welch t", 3, 3, de_174, n_raw_174, n_map_174,
     )
 
     return de_tables, pd.DataFrame(meta_rows)
@@ -557,8 +595,6 @@ def evaluate_concordance(
     flip = -1.0 if expected_direction == "Opposite" else 1.0
 
     degs = de_df[(de_df["P_Value"] < deg_p_thresh) & (de_df["Log2FC"].abs() >= deg_fc_thresh)]
-    if len(degs) < 30:
-        degs = de_df[de_df["P_Value"] < deg_p_thresh]
 
     overlap = [g for g in sign_map if g in degs.index]
     if exclude_ribo:
@@ -677,7 +713,7 @@ def main() -> None:
     for run_id, pr in parsed_runs.items():
         for cid, de_df in de_tables.items():
             exp_dir = meta_map[cid]
-            if exp_dir == "NullControl":
+            if exp_dir in ("NullControl", "SensitivityOnly"):
                 continue
             for filt_name, ex_ribo, ex_prompt in [
                 ("All_Genes", False, False),

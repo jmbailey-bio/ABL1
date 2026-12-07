@@ -9,24 +9,25 @@ Quantifies four core translational genomics axes for ABL1 (ENSG00000097007, NM_0
      BCR-ABL1 a2 junction (chr9:130,854,064:+; p210 e13a2/e14a2 and p190 e1a2) and
      NUP214-ABL1 / ETV6-ABL1 breakpoints.
   2. Strict PatientID-deduplicated pan-cancer and lineage/fusion-stratified Chronos audit
-     separating Broad DepMap 24Q4 (1,178 models; 1,148 unique PatientIDs; collapsing duplicate
+     separating Broad DepMap 24Q4 (1,178 models; 1,129 unique PatientIDs; collapsing duplicate
      donor PT-y8u0p3 = K-562 + P2UR/K-562) from post-24Q4 Open Targets 26.12 additions
      (1,361 models; 16 < -0.5 including HNT-34, MSKPCA3, MG-63), while auditing HAP1
      (genotype-positive, dependency-negative BCR-ABL1 bypass control) and non-fusion outliers.
   3. Downstream BCR-ABL1 signaling co-dependencies (BCR, STAT5A/B, CRKL, GAB2, GRB2, PTPN11,
      MYC, BCL2L1, MCL1, GATA1) and E3 ligase essentiality/expression (CRBN, VHL, XIAP, MDM2),
-     explicitly flagging 2D-normoxia HIF1A confounding for VHL.
+     noting 2D-normoxia HIF1A stabilization as an untested hypothesis for VHL.
   4. Broad PRISM 24Q2 chemical selectivity across REP.1M (asciminib, imatinib, radotinib in
-     887-896 solid + suspension lines including 10 CML + SUP-B15 + ALL-SIL NUP214-ABL1) and
-     REP.PRIMARY (dasatinib, nilotinib, bosutinib, ponatinib, imatinib, flumatinib, rebastinib,
-     GNF-2, GNF-5, bafetinib, saracatinib in 472-564 non-fusion solid lines), quantifying
-     allosteric vs. multikinase off-target cytotoxicity.
+     868-877 deduplicated solid + suspension lines including 10-11 CML + SUP-B15 + ALL-SIL
+     NUP214-ABL1) and REP.PRIMARY (dasatinib, nilotinib, bosutinib, ponatinib, imatinib,
+     flumatinib, rebastinib, GNF-2, GNF-5, bafetinib, saracatinib in 465-550 non-fusion solid
+     lines), reporting both all-non-fusion and annotated-solid subsets and cross-screen batch shift.
 
 100% portable: uses Path(__file__).resolve().parent and .cache/depmap/.
 """
 
 from __future__ import annotations
 
+import hashlib
 import json
 import math
 import re
@@ -102,6 +103,52 @@ def clean_zero(val: float | int | None, ndigits: int = 4) -> float | None:
         return None
     r = round(float(val), ndigits)
     return 0.0 if r == 0.0 else r
+
+
+def ensure_opentargets_snapshot() -> Path:
+    """Load cached Open Targets 26.12 snapshot or fetch paginated depMapEssentiality via GraphQL API.
+
+    Fails loudly if the snapshot is absent and network retrieval cannot populate it, so the
+    Open Targets layer is never silently dropped during reproduction.
+    """
+    if OT_CACHE.exists() and OT_CACHE.stat().st_size > 1000:
+        return OT_CACHE
+    query = """
+    query Abl1DepMap($id: String!) {
+      target(ensemblId: $id) {
+        id
+        approvedSymbol
+        depMapEssentiality {
+          tissueName
+          screens { depmapId cellLineName geneEffect expression }
+        }
+      }
+    }
+    """
+    payload = json.dumps({"query": query, "variables": {"id": "ENSG00000097007"}}).encode("utf-8")
+    req = urllib.request.Request(
+        "https://api.platform.opentargets.org/api/v4/graphql",
+        data=payload,
+        headers={
+            "Content-Type": "application/json",
+            "User-Agent": "ABL1-Translational-Pharmacology/1.0",
+        },
+    )
+    try:
+        with urllib.request.urlopen(req, context=SSL_CTX, timeout=60) as resp:
+            raw = json.loads(resp.read().decode("utf-8"))
+    except Exception as exc:
+        raise FileNotFoundError(
+            f"Missing required Open Targets snapshot at {OT_CACHE} and GraphQL fetch failed ({exc}). "
+            "Provide .cache/opentargets_abl1_full.json (Open Targets 26.12) or run with network access."
+        ) from exc
+    blocks = raw.get("data", {}).get("target", {}).get("depMapEssentiality") or []
+    if not blocks:
+        raise RuntimeError("Open Targets GraphQL returned empty depMapEssentiality payload.")
+    wrapped = {"data": {"target": {"id": "ENSG00000097007", "approvedSymbol": "ABL1", "depMapEssentiality": {"rows": blocks}}}}
+    OT_CACHE.parent.mkdir(parents=True, exist_ok=True)
+    OT_CACHE.write_text(json.dumps(wrapped, indent=2) + "\n", encoding="utf-8")
+    return OT_CACHE
 
 
 def ensure_file(filename: str, url: str) -> Path:
@@ -289,22 +336,30 @@ def main() -> None:
     sgrna_df = pd.DataFrame(sgrna_rows)
     sgrna_df.to_csv(BASE_DIR / "depmap_abl1_sgrna_breakpoint_audit.csv", index=False)
 
-    # Fisher exact tests for sgRNA retention
+    # Exact retention tests for sgRNA libraries (Avana/KY and all 13 spacers vs 0/9 NTRK1; paired McNemar for BCR)
     abl_ak = sgrna_df[(sgrna_df["gene"] == "ABL1") & (sgrna_df["library"].isin(["Avana", "KY"]))]
     abl_all = sgrna_df[sgrna_df["gene"] == "ABL1"]
     bcr_ak = sgrna_df[(sgrna_df["gene"] == "BCR") & (sgrna_df["library"].isin(["Avana", "KY"]))]
-    # Contrast ABL1 Avana/KY retained (9/9) vs canonical RTK ectodomain-deleted comparator (0/9 in NTRK1)
+    # Contrast ABL1 Avana/KY retained (9/9) AND all 13/13 spacers vs canonical RTK ectodomain-deleted comparator (0/9 in NTRK1)
     _, p_abl_vs_null_rtk = stats.fisher_exact([[int(abl_ak["retained_p210_e14a2"].sum()), int((~abl_ak["retained_p210_e14a2"]).sum())], [0, 9]])
-    # Contrast BCR Avana/KY retention in p210 (9/9) vs p190 (6/9)
-    _, p_bcr_p210_vs_p190 = stats.fisher_exact([
-        [int(bcr_ak["retained_p210_e14a2"].sum()), int((~bcr_ak["retained_p210_e14a2"]).sum())],
-        [int(bcr_ak["retained_p190_e1a2"].sum()), int((~bcr_ak["retained_p190_e1a2"]).sum())],
-    ])
+    _, p_abl_all13_vs_null_rtk = stats.fisher_exact([[int(abl_all["retained_p210_e14a2"].sum()), int((~abl_all["retained_p210_e14a2"]).sum())], [0, 9]])
+    # Paired exact McNemar test on the same 9 BCR Avana/KY guides evaluated at p210 vs p190 breakpoints
+    bcr_p210_only = int((bcr_ak["retained_p210_e14a2"] & (~bcr_ak["retained_p190_e1a2"])).sum())
+    bcr_p190_only = int(((~bcr_ak["retained_p210_e14a2"]) & bcr_ak["retained_p190_e1a2"]).sum())
+    p_bcr_p210_vs_p190_mcnemar = float(stats.binomtest(bcr_p210_only, bcr_p210_only + bcr_p190_only, 0.5, alternative="two-sided").pvalue) if (bcr_p210_only + bcr_p190_only) > 0 else 1.0
 
-    # 2. Load Broad DepMap 24Q4 matrices
+    # 2. Load Broad DepMap 24Q4 matrices (verify required files & columns loudly)
+    for req_fn in ("Model.csv", "CRISPRScreenMap.csv", "OmicsFusionFiltered.csv", "CRISPRGeneEffect.csv",
+                   "OmicsExpressionProteinCodingGenesTPMLogp1.csv", "OmicsAbsoluteCNGene.csv", "OmicsSomaticMutations.csv"):
+        if not (CACHE_DIR / req_fn).exists():
+            raise FileNotFoundError(f"Missing required Broad DepMap 24Q4 input: {CACHE_DIR / req_fn}")
     model_df = pd.read_csv(CACHE_DIR / "Model.csv")
+    for col in ("ModelID", "CellLineName", "PatientID", "OncotreeLineage", "OncotreePrimaryDisease", "OncotreeSubtype"):
+        assert col in model_df.columns, f"Missing required column '{col}' in Model.csv"
     screen_df = pd.read_csv(CACHE_DIR / "CRISPRScreenMap.csv")
     fus_df = pd.read_csv(CACHE_DIR / "OmicsFusionFiltered.csv")
+    for col in ("ModelID", "FusionName", "LeftBreakpoint", "RightBreakpoint"):
+        assert col in fus_df.columns, f"Missing required column '{col}' in OmicsFusionFiltered.csv"
 
     # Map screen library per ModelID
     lib_by_model: dict[str, str] = {}
@@ -411,23 +466,27 @@ def main() -> None:
                 entries.append(g)
         mut_by_model[str(mid)] = "; ".join(sorted(set(entries))[:6])
 
-    # Load Open Targets 26.12 DepMap snapshot
+    # Load Open Targets 26.12 DepMap snapshot (fail-fast if absent/empty; record SHA-256)
+    ot_path = ensure_opentargets_snapshot()
+    ot_bytes = ot_path.read_bytes()
+    ot_sha256 = hashlib.sha256(ot_bytes).hexdigest()
+    ot_data = json.loads(ot_bytes.decode("utf-8"))
+    ot_ess_obj = ot_data["data"]["target"]["depMapEssentiality"]
+    ot_rows = ot_ess_obj["rows"] if isinstance(ot_ess_obj, dict) else ot_ess_obj
     ot_models: dict[str, dict[str, Any]] = {}
-    if OT_CACHE.exists():
-        ot_data = json.loads(OT_CACHE.read_text(encoding="utf-8"))
-        ot_rows = ot_data["data"]["target"]["depMapEssentiality"]["rows"]
-        for block in ot_rows:
-            tname = block.get("tissueName")
-            for sc in block.get("screens") or []:
-                mid = sc.get("depmapId")
-                val = sc.get("geneEffect")
-                if mid and val is not None:
-                    ot_models[str(mid)] = {
-                        "ot_cell_line": sc.get("cellLineName"),
-                        "ot_tissue": tname,
-                        "ot_chronos": float(val),
-                        "ot_expr": sc.get("expression"),
-                    }
+    for block in ot_rows:
+        tname = block.get("tissueName")
+        for sc in block.get("screens") or []:
+            mid = sc.get("depmapId")
+            val = sc.get("geneEffect")
+            if mid and val is not None:
+                ot_models[str(mid)] = {
+                    "ot_cell_line": sc.get("cellLineName"),
+                    "ot_tissue": tname,
+                    "ot_chronos": float(val),
+                    "ot_expr": sc.get("expression"),
+                }
+    assert len(ot_models) > 0, f"Open Targets snapshot {ot_path} yielded 0 DepMap models!"
 
     # Load PRISM 24Q2
     prism_mat = pd.read_csv(CACHE_DIR / "Repurposing_Public_24Q2_Extended_Primary_Data_Matrix.csv", index_col=0)
@@ -672,6 +731,8 @@ def main() -> None:
 
     # 5. Broad PRISM 24Q2 Chemical Selectivity Audit (PatientID-deduplicated!)
     pid_map = model_df.set_index("ModelID")["PatientID"].to_dict()
+    lin_map = model_df.set_index("ModelID")["OncotreeLineage"].to_dict()
+    heme_lineages = {"Myeloid", "Lymphoid", "B lymphoblast"}
     bcr_cml_mids = set(
         model_df[
             (model_df["ModelID"].isin(abl_fus[abl_fus["FusionName"] == "BCR--ABL1"]["ModelID"]))
@@ -688,10 +749,13 @@ def main() -> None:
         # Strict PatientID deduplication across PRISM columns
         tmp = pd.DataFrame({"ModelID": raw_s.index, "viab": raw_s.values})
         tmp["PatientID"] = tmp["ModelID"].map(lambda m: pid_map.get(m) if pd.notna(pid_map.get(m)) else m)
+        tmp["Lineage"] = tmp["ModelID"].map(lambda m: lin_map.get(m) if pd.notna(lin_map.get(m)) else None)
         tmp = tmp.sort_values("ModelID").drop_duplicates(subset=["PatientID"], keep="first")
 
         cml_s = tmp[tmp["ModelID"].isin(bcr_cml_mids)]["viab"].values
-        non_fus_s = tmp[~tmp["ModelID"].isin(all_abl_driver_mids)]["viab"].values
+        non_fus_df = tmp[~tmp["ModelID"].isin(all_abl_driver_mids)]
+        non_fus_s = non_fus_df["viab"].values
+        non_fus_solid_s = non_fus_df[non_fus_df["Lineage"].notna() & (~non_fus_df["Lineage"].isin(heme_lineages))]["viab"].values
         sup_v = float(raw_s["ACH-000059"]) if "ACH-000059" in raw_s.index else None
         allsil_v = float(raw_s["ACH-000105"]) if "ACH-000105" in raw_s.index else None
         mg63_v = float(raw_s["ACH-000359"]) if "ACH-000359" in raw_s.index else None
@@ -721,6 +785,8 @@ def main() -> None:
             "non_fusion_iqr_log2fc": clean_zero(np.percentile(non_fus_s, 75) - np.percentile(non_fus_s, 25), 4),
             "non_fusion_pct_lt_neg1": clean_zero(100.0 * np.mean(non_fus_s < -1.0), 2),
             "non_fusion_pct_lt_neg2": clean_zero(100.0 * np.mean(non_fus_s < -2.0), 2),
+            "non_fusion_solid_n": int(len(non_fus_solid_s)),
+            "non_fusion_solid_pct_lt_neg1": clean_zero(100.0 * np.mean(non_fus_solid_s < -1.0), 2) if len(non_fus_solid_s) else None,
             "cml_minus_non_fusion_delta": clean_zero(med_diff, 4),
             "cml_robust_z": clean_zero(robust_z, 3),
             "mwu_p_cml_vs_non_fusion": p_sel,
@@ -746,15 +812,18 @@ def main() -> None:
         "abl1_sgrna_total": int(len(abl_all)),
         "abl1_sgrna_retained_a2": int(abl_all["retained_p210_e14a2"].sum()),
         "abl1_avana_ky_retained": f"{int(abl_ak['retained_p210_e14a2'].sum())}/{len(abl_ak)}",
-        "fisher_p_abl1_vs_ntrk1_null_rtk": p_abl_vs_null_rtk,
+        "fisher_p_abl1_avana_ky_9v0_ntrk1": p_abl_vs_null_rtk,
+        "fisher_p_abl1_all13_13v0_ntrk1": p_abl_all13_vs_null_rtk,
         "bcr_avana_ky_retained_p210": f"{int(bcr_ak['retained_p210_e14a2'].sum())}/{len(bcr_ak)}",
         "bcr_avana_ky_retained_p190": f"{int(bcr_ak['retained_p190_e1a2'].sum())}/{len(bcr_ak)}",
-        "fisher_p_bcr_p210_vs_p190": p_bcr_p210_vs_p190,
+        "bcr_paired_discordant_p210_only": bcr_p210_only,
+        "mcnemar_exact_p_bcr_p210_vs_p190": p_bcr_p210_vs_p190_mcnemar,
         "depmap_24q4_models": int(len(master)),
         "depmap_24q4_unique_patients": int(len(dedup)),
         "depmap_24q4_duplicate_patient_rows": int(len(dup_patients)),
         "depmap_24q4_essential_lt_neg05_raw": int((master["ABL1"] < -0.5).sum()),
         "depmap_24q4_essential_lt_neg05_dedup": int((dedup["ABL1"] < -0.5).sum()),
+        "opentargets_snapshot_sha256": ot_sha256,
         "opentargets_26_12_models": len(ot_models),
         "opentargets_26_12_essential_lt_neg05": len(ot_ess_ids),
     }

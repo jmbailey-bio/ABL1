@@ -14,13 +14,14 @@ Benchmarks:
   3. 6 novel, untested, stereochemically explicit computational dual-pocket PROTAC blueprints
      (ABL1-DEG-1..6, strictly framed as untested computational blueprints):
      - ABL1-DEG-1..3: Myristoyl-pocket STAMP asciminib (5MO4/8SSN O23 (R)-3-hydroxypyrrolidine
-       exit) -> C4-(S)-lenalidomide (10-atom PEG3 & 8-atom alkyl) and authentic (S,2S,4R)-VH032
-       (10-atom PEG3-amide), designed to overcome gatekeeper T315I while sparing SRC/KIT/PDGFR
-       and spanning the Pillar 4 Myristoyl-Pocket Lysine Scarcity distance (19.4-24.7 A to K467).
+       exit) -> C4-(S)-lenalidomide (8-atom PEG3 ether & 7-atom heptanoyl-ether-amide) and
+       authentic (S,2S,4R)-VH032 (10-atom PEG3-acetyl-amide), designed to overcome gatekeeper T315I
+       while sparing SRC/KIT/PDGFR and reaching C-lobe/alphaI' lysines (K467/K508/K512/K404).
      - ABL1-DEG-4..6: Orthosteric T315I/myristoyl-mutant-bypassing ponatinib (3IK3 C25 N4-piperazine
        exit) -> C4-(S)-lenalidomide / (S,2S,4R)-VH032 and olverembatinib (HQP1351 N4-piperazine
-       exit) -> C4-(S)-lenalidomide (7-atom linkers exploiting the 9-lysine ATP-pocket acceptor
-       cluster within 13.6-22.6 A while bypassing A337V/P465S/V468F/I502L STAMP mutants).
+       exit modeled by structural analogy to 3IK3 ponatinib; no ABL1-T3X crystal deposited in RCSB
+       PDB) -> C4-(S)-lenalidomide (7-atom linkers exploiting the dense ATP-pocket lysine zone while
+       bypassing A337V/P465S/V468F/I502L STAMP mutants).
 
 Includes 14 automated unit & negative-control tests (0 PAINS, 0 unassigned stereocenters,
 0 2D bond crossings, 100% exact crystallized warhead connectivity & chirality verification,
@@ -286,7 +287,7 @@ PROTAC_DESIGNS: list[dict[str, Any]] = [
         "e3_key": "CRBN_C4_S_lena_NH",
         "pocket": "Orthosteric_ATP",
         "e3_ligase": "CRBN (C4-(S)-Lenalidomide)",
-        "crystal_anchor": "HQP1351 N4-piperazine exit (T315I + compound + Myristoyl-mut bypass)",
+        "crystal_anchor": "HQP1351 N4-piperazine exit by 3IK3 ponatinib analogy (no ABL1-T3X crystal in PDB)",
         "linker_desc": "7-atom heptanoyl-amide (pyrazolo[3,4-b]pyridine core)",
         "smiles": "Cc1ccc(C(=O)Nc2ccc(CN3CCN(CCCCCCC(=O)Nc4cccc5c4CN([C@H]6CCC(=O)NC6=O)C5=O)CC3)c(C(F)(F)F)c2)cc1C#Cc1cnc2[nH]ncc2c1",
         "max_basic_pka_est": 7.7,

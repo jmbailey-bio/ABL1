@@ -11,13 +11,20 @@ Methodology & Hardened Pharmacovigilance Safeguards:
      - Strict exclusion of ROLE_COD == 'DN' (Drug Not Administered).
      - Explicit INDI.indi_drug_seq == DRUG.drug_seq (Primary Suspect) linkage verification.
   2. Unit-tested, word-bounded indication stratifiers eliminating non-CML confounding (GIST,
-     DFSP, HES, mastocytosis, non-malignancy procedural/symptom terms):
+     DFSP, HES, mastocytosis, non-malignancy procedural/symptom terms) and enforcing explicit
+     Philadelphia positivity on the Ph+ ALL stratum:
      - Global_FAERS (N = 9,779,939),
      - Hematologic_Malignancy_BG (explicit hematologic malignancies),
      - CML_Restricted (strict PS-linked CML, excluding GIST/DFSP/HES/mastocytosis/Ph+ ALL),
      - CML_Contemporaneous_2022_2026Q3 (post-asciminib launch Weber-bias control),
      - CML_Monotherapy (single active non-DN drug sensitivity),
-     - PhPlus_ALL_Restricted (strict PS-linked ALL).
+     - PhPlus_ALL_Explicit (explicit Philadelphia-positive ALL on the PS drug sequence,
+       excluding Ph-negative and T-ALL terms).
+     Secondary sensitivity audits (faers_abl1_sensitivity_audit.csv) additionally evaluate:
+       (a) clinical pancreatitis vs. isolated lipase/amylase laboratory elevation PTs,
+       (b) strict exclusive-CML (excluding non-CML co-indications on the qualifying PS sequence),
+       (c) broad ALL secondary sensitivity (excluding Ph-negative & T-ALL), and
+       (d) triazole vs. non-triazole CYP3A4 inhibitor stratification for ponatinib DILI.
   3. Six-way strictly disjoint (0-overlap) head-to-head active-comparator contrasts across
      15 purified MedDRA AE & treatment-failure clusters: Arterial Occlusive Events (AOE),
      Venous Thromboembolism, Pleural Effusion, Pulmonary Arterial Hypertension (PAH),
@@ -131,6 +138,13 @@ COMED_PATTERNS: dict[str, re.Pattern[str]] = {
         r"CLARITHROMYCIN|ERYTHROMYCIN|RITONAVIR|COBICISTAT|PAXLOVID|NIRMATRELVIR|"
         r"DILTIAZEM|VERAPAMIL|NEFAZODONE|TELITHROMYCIN)\b"
     ),
+    "CYP3A4_Azole_Only": re.compile(
+        r"\b(KETOCONAZOLE|ITRACONAZOLE|POSACONAZOLE|VORICONAZOLE|FLUCONAZOLE)\b"
+    ),
+    "CYP3A4_NonAzole_Only": re.compile(
+        r"\b(CLARITHROMYCIN|ERYTHROMYCIN|RITONAVIR|COBICISTAT|PAXLOVID|NIRMATRELVIR|"
+        r"DILTIAZEM|VERAPAMIL|NEFAZODONE|TELITHROMYCIN)\b"
+    ),
     "Acid_Suppressant_PPI": re.compile(
         r"\b(OMEPRAZOLE|PRILOSEC|PANTOPRAZOLE|PROTONIX|ESOMEPRAZOLE|NEXIUM|"
         r"LANSOPRAZOLE|PREVACID|RABEPRAZOLE|ACIPHEX|DEXLANSOPRAZOLE|DEXILANT|"
@@ -176,18 +190,29 @@ CML_EXCLUDE_RE = re.compile(
     r"BENIGN|SCREENING|PROPHYLAXIS|TUMOUR LYSIS|TUMOR LYSIS|TRANSPLANTATION PROPHYLAXIS)\b"
 )
 
-ALL_INCLUDE_RE = re.compile(
+PHPLUS_ALL_INCLUDE_RE = re.compile(
+    r"\b(PHILADELPHIA (?:CHROMOSOME )?POSITIVE ACUTE LYMPHOCYTIC|"
+    r"PHILADELPHIA (?:CHROMOSOME )?POSITIVE ACUTE LYMPHOBLASTIC|"
+    r"PHILADELPHIA (?:CHROMOSOME )?POSITIVE PRECURSOR B-CELL LYMPHOBLASTIC)\b"
+)
+ALL_BROAD_INCLUDE_RE = re.compile(
     r"\b(ACUTE LYMPHOCYTIC LEUKAEMIA|ACUTE LYMPHOCYTIC LEUKEMIA|"
     r"ACUTE LYMPHOBLASTIC LEUKAEMIA|ACUTE LYMPHOBLASTIC LEUKEMIA|"
     r"PRECURSOR B-CELL LYMPHOBLASTIC LEUKAEMIA|B-CELL ACUTE LYMPHOBLASTIC|"
-    r"T-CELL ACUTE LYMPHOBLASTIC|LYMPHOBLASTIC LEUKAEMIA|"
-    r"PHILADELPHIA CHROMOSOME POSITIVE ACUTE LYMPHOBLASTIC|"
-    r"PHILADELPHIA CHROMOSOME POSITIVE ACUTE LYMPHOCYTIC)\b"
+    r"LYMPHOBLASTIC LEUKAEMIA|"
+    r"PHILADELPHIA (?:CHROMOSOME )?POSITIVE ACUTE LYMPHOBLASTIC|"
+    r"PHILADELPHIA (?:CHROMOSOME )?POSITIVE ACUTE LYMPHOCYTIC)\b"
 )
 ALL_EXCLUDE_RE = re.compile(
     r"\b(CHRONIC|MYELOID|MYELOGENOUS|GASTROINTESTINAL STROMAL|GIST|"
     r"DERMATOFIBROSARCOMA|MASTOCYTOSIS|HYPEREOSINOPHILIC|"
+    r"PHILADELPHIA[\-\s]*(?:CHROMOSOME[\-\s]*)?NEGATIVE|"
+    r"PRECURSOR T-LYMPHOBLASTIC|T-CELL ACUTE LYMPHOBLASTIC|T-CELL TYPE ACUTE LEUKAEMIA|"
     r"CANCER PAIN|CANCER SURGERY|BENIGN|SCREENING|PROPHYLAXIS|TUMOUR LYSIS|TUMOR LYSIS)\b"
+)
+PH_NEG_OR_TALL_RE = re.compile(
+    r"\b(PHILADELPHIA[\-\s]*(?:CHROMOSOME[\-\s]*)?NEGATIVE|"
+    r"PRECURSOR T-LYMPHOBLASTIC|T-CELL ACUTE LYMPHOBLASTIC|T-CELL TYPE ACUTE LEUKAEMIA)\b"
 )
 
 HEME_INCLUDE_RE = re.compile(
@@ -204,16 +229,18 @@ HEME_EXCLUDE_RE = re.compile(
 )
 
 
-def classify_indi_term(ipt: str) -> tuple[bool, bool, bool]:
-    """Return (is_heme_malignancy, is_cml, is_all) for an uppercase MedDRA INDI_PT."""
+def classify_indi_term(ipt: str) -> tuple[bool, bool, bool, bool, bool]:
+    """Return (is_heme_malignancy, is_cml, is_phplus_all_explicit, is_all_broad, is_phneg_or_tall)."""
     is_cml = bool(CML_INCLUDE_RE.search(ipt) and not CML_EXCLUDE_RE.search(ipt))
-    is_all = bool(ALL_INCLUDE_RE.search(ipt) and not ALL_EXCLUDE_RE.search(ipt))
-    is_heme = bool(is_cml or is_all or (HEME_INCLUDE_RE.search(ipt) and not HEME_EXCLUDE_RE.search(ipt)))
-    return (is_heme, is_cml, is_all)
+    is_ph_all = bool(PHPLUS_ALL_INCLUDE_RE.search(ipt) and not ALL_EXCLUDE_RE.search(ipt))
+    is_all_broad = bool(ALL_BROAD_INCLUDE_RE.search(ipt) and not ALL_EXCLUDE_RE.search(ipt))
+    is_phneg_tall = bool(PH_NEG_OR_TALL_RE.search(ipt))
+    is_heme = bool(is_cml or is_ph_all or is_all_broad or (HEME_INCLUDE_RE.search(ipt) and not HEME_EXCLUDE_RE.search(ipt)))
+    return (is_heme, is_cml, is_ph_all, is_all_broad, is_phneg_tall)
 
 
 def run_indication_unit_tests() -> None:
-    """Comprehensive positive & negative unit tests guarding against GIST/DFSP/HES/symptom leaks."""
+    """Comprehensive positive & negative unit tests guarding against GIST/DFSP/HES/Ph-neg/T-ALL leaks."""
     pos_cml = [
         "CHRONIC MYELOID LEUKAEMIA",
         "CHRONIC MYELOID LEUKEMIA",
@@ -223,11 +250,20 @@ def run_indication_unit_tests() -> None:
         "BLAST CRISIS IN MYELOGENOUS LEUKAEMIA",
         "CHRONIC MYELOCYTIC LEUKAEMIA",
     ]
-    pos_all = [
+    pos_ph_all = [
+        "PHILADELPHIA POSITIVE ACUTE LYMPHOCYTIC LEUKAEMIA",
+        "PHILADELPHIA CHROMOSOME POSITIVE ACUTE LYMPHOBLASTIC LEUKAEMIA",
+        "PHILADELPHIA CHROMOSOME POSITIVE ACUTE LYMPHOCYTIC LEUKEMIA",
+    ]
+    broad_only_all = [
         "ACUTE LYMPHOCYTIC LEUKAEMIA",
         "ACUTE LYMPHOBLASTIC LEUKAEMIA",
         "PRECURSOR B-CELL LYMPHOBLASTIC LEUKAEMIA",
-        "PHILADELPHIA CHROMOSOME POSITIVE ACUTE LYMPHOBLASTIC LEUKAEMIA",
+    ]
+    neg_all_leaks = [
+        "PHILADELPHIA CHROMOSOME NEGATIVE",
+        "PRECURSOR T-LYMPHOBLASTIC LEUKAEMIA ACUTE",
+        "T-CELL ACUTE LYMPHOBLASTIC LEUKAEMIA",
     ]
     neg_not_cml_or_all = [
         "GASTROINTESTINAL STROMAL TUMOUR",
@@ -250,20 +286,25 @@ def run_indication_unit_tests() -> None:
         "LUNG ADENOCARCINOMA",
     ]
     for t in pos_cml:
-        h, c, a = classify_indi_term(t)
-        assert h and c and (not a), f"Expected CML=(True,True,False) for '{t}', got {(h, c, a)}"
-    for t in pos_all:
-        h, c, a = classify_indi_term(t)
-        assert h and (not c) and a, f"Expected ALL=(True,False,True) for '{t}', got {(h, c, a)}"
+        h, c, pa, ab, _ = classify_indi_term(t)
+        assert h and c and (not pa) and (not ab), f"Expected CML for '{t}', got {(h, c, pa, ab)}"
+    for t in pos_ph_all:
+        h, c, pa, ab, _ = classify_indi_term(t)
+        assert h and (not c) and pa and ab, f"Expected Explicit Ph+ ALL for '{t}', got {(h, c, pa, ab)}"
+    for t in broad_only_all:
+        h, c, pa, ab, _ = classify_indi_term(t)
+        assert h and (not c) and (not pa) and ab, f"Expected Broad-only ALL (NOT explicit Ph+) for '{t}', got {(h, c, pa, ab)}"
+    for t in neg_all_leaks:
+        h, c, pa, ab, pnt = classify_indi_term(t)
+        assert (not c) and (not pa) and (not ab) and pnt, f"Expected Ph-neg/T-ALL excluded for '{t}', got {(h, c, pa, ab, pnt)}"
     for t in neg_not_cml_or_all:
-        h, c, a = classify_indi_term(t)
-        assert (not c) and (not a), f"Expected non-CML/non-ALL for '{t}', got {(h, c, a)}"
-    # Specifically assert non-malignancy terms & GIST/DFSP/mastocytosis do NOT enter Heme BG
+        h, c, pa, ab, _ = classify_indi_term(t)
+        assert (not c) and (not pa) and (not ab), f"Expected non-CML/non-ALL for '{t}', got {(h, c, pa, ab)}"
     for t in ["GASTROINTESTINAL STROMAL TUMOUR", "DERMATOFIBROSARCOMA PROTUBERANS", "CANCER PAIN",
               "CANCER SURGERY", "BENIGN PROSTATIC HYPERPLASIA", "PROPHYLAXIS", "SCREENING FOR MALIGNANCY",
               "TUMOUR LYSIS SYNDROME", "LUNG ADENOCARCINOMA"]:
-        h, c, a = classify_indi_term(t)
-        assert not h, f"Expected Heme=False for '{t}', got {(h, c, a)}"
+        h, c, pa, ab, _ = classify_indi_term(t)
+        assert not h, f"Expected Heme=False for '{t}', got {(h, c, pa, ab)}"
 
 
 # ---------------------------------------------------------------------------
@@ -361,6 +402,18 @@ for ae_name, pts in AE_CLUSTERS.items():
     bit = AE_BIT[ae_name]
     for pt in pts:
         PT_TO_AE_MASK[pt] |= bit
+
+# Sensitivity sub-clusters separating clinical pancreatitis from asymptomatic enzyme elevations
+CLINICAL_PANCREATITIS_PTS = {
+    "PANCREATITIS", "PANCREATITIS ACUTE", "PANCREATITIS CHRONIC",
+    "PANCREATITIS NECROTISING", "PANCREATITIS HAEMORRHAGIC",
+}
+ENZYME_ELEVATION_ONLY_PTS = {
+    "LIPASE INCREASED", "AMYLASE INCREASED", "HYPERLIPASAEMIA",
+    "HYPERAMYLASAEMIA", "PANCREATIC ENZYMES INCREASED",
+}
+PANC_CLIN_BIT = 1
+PANC_LAB_BIT = 2
 
 OUTC_BITS = {"DE": 1, "LT": 2, "HO": 4, "DS": 8, "OT": 16}
 
@@ -597,7 +650,7 @@ def audit_dailymed_labels() -> pd.DataFrame:
 def main() -> None:
     t0 = time.time()
     run_indication_unit_tests()
-    print("[Unit Tests] Passed all 29 positive & negative CML / Ph+ ALL / Heme indication unit tests.")
+    print("[Unit Tests] Passed all 34 positive & negative CML / Explicit Ph+ ALL / Ph-neg / T-ALL / Heme indication unit tests.")
     label_df = audit_dailymed_labels()
     print(f"[Labels] Verified {len(label_df)} verbatim 2025-2026 NIH DailyMed SPL XMLs (<versionNumber> & <setId> matched).")
     print(label_df[["generic_name", "brand_name", "spl_version_verified", "published_date", "has_boxed_warning", "warn_aoe_cardiovascular", "warn_pancreatitis", "warn_pleural_effusion", "warn_pah", "warn_qtc_sudden_death", "warn_hypertension", "label_ppi_avoid"]].to_string(index=False))
@@ -687,25 +740,32 @@ def main() -> None:
     comed_mask = np.zeros(n_cases, dtype=np.uint16)
     active_drug_count = np.zeros(n_cases, dtype=np.uint16)
     ae_mask = np.zeros(n_cases, dtype=np.uint32)
+    panc_sub_mask = np.zeros(n_cases, dtype=np.uint8)
     outc_mask = np.zeros(n_cases, dtype=np.uint8)
 
     has_ps_heme_indi = np.zeros(n_cases, dtype=np.bool_)
     has_ps_cml_indi = np.zeros(n_cases, dtype=np.bool_)
-    has_ps_all_indi = np.zeros(n_cases, dtype=np.bool_)
+    has_ps_cml_noncml_coindi = np.zeros(n_cases, dtype=np.bool_)
+    has_ps_ph_all_indi = np.zeros(n_cases, dtype=np.bool_)
+    has_ps_all_broad_indi = np.zeros(n_cases, dtype=np.bool_)
+    has_ps_phneg_or_tall = np.zeros(n_cases, dtype=np.bool_)
     # Strict per-TKI PS-linked indication masks (INDI.indi_drug_seq == TKI's own PS drug_seq!)
     tki_ps_cml_mask = np.zeros(n_cases, dtype=np.uint16)
-    tki_ps_all_mask = np.zeros(n_cases, dtype=np.uint16)
+    tki_ps_ph_all_mask = np.zeros(n_cases, dtype=np.uint16)
+    tki_ps_all_broad_mask = np.zeros(n_cases, dtype=np.uint16)
+    tki_ps_phneg_tall_mask = np.zeros(n_cases, dtype=np.uint16)
     tki_ps_heme_mask = np.zeros(n_cases, dtype=np.uint16)
 
-    # Track drug sequences for multi-course THER overlap forensics (only on BCR-ABL1 TKI cases)
-    tki_ps_seqs_by_case: dict[int, set[str]] = defaultdict(set)
+    # Track drug sequences keyed by (case, named_drug) for multi-course THER overlap forensics
+    tki_ps_seqs_by_case_drug: dict[tuple[int, str], set[str]] = defaultdict(set)
+    tki_case_set: set[int] = set()
     comed_seqs_by_case: dict[int, dict[str, set[str]]] = defaultdict(lambda: defaultdict(set))
     tki_indi_counter: dict[str, Counter[str]] = defaultdict(Counter)
 
-    indi_cache: dict[str, tuple[bool, bool, bool]] = {}
+    indi_cache: dict[str, tuple[bool, bool, bool, bool, bool]] = {}
     drug_cache: dict[str, tuple[int, int]] = {}
 
-    def classify_indi(ipt: str) -> tuple[bool, bool, bool]:
+    def classify_indi(ipt: str) -> tuple[bool, bool, bool, bool, bool]:
         hit = indi_cache.get(ipt)
         if hit is not None:
             return hit
@@ -768,7 +828,10 @@ def main() -> None:
                             any_drug_mask[cidx] |= t_bits
                             if role == "PS":
                                 ps_drug_mask[cidx] |= t_bits
-                                tki_ps_seqs_by_case[cidx].add(seq)
+                                tki_case_set.add(cidx)
+                                for dname in DRUG_LIST:
+                                    if t_bits & DRUG_BIT[dname]:
+                                        tki_ps_seqs_by_case_drug[(cidx, dname)].add(seq)
                                 q_tki_ps_seq_bits[(cidx, seq)] |= t_bits
                         if c_bits:
                             comed_mask[cidx] |= c_bits
@@ -785,6 +848,11 @@ def main() -> None:
 
             indi_mem = find_zip_member(zf, "INDI")
             if indi_mem:
+                q_seq_cml_flag: dict[tuple[int, str], bool] = defaultdict(bool)
+                q_seq_noncml_flag: dict[tuple[int, str], bool] = defaultdict(bool)
+                q_seq_ph_all_flag: dict[tuple[int, str], bool] = defaultdict(bool)
+                q_seq_all_broad_flag: dict[tuple[int, str], bool] = defaultdict(bool)
+                q_seq_phneg_tall_flag: dict[tuple[int, str], bool] = defaultdict(bool)
                 with zf.open(indi_mem) as f:
                     hdr = f.readline().decode("utf-8", errors="replace").strip().lower().split("$")
                     i_pid = hdr.index("primaryid")
@@ -807,21 +875,46 @@ def main() -> None:
                             for dname in DRUG_LIST:
                                 if tb & DRUG_BIT[dname]:
                                     tki_indi_counter[dname][ipt] += 1
-                        is_heme, is_cml, is_all = classify_indi(ipt)
+                        is_heme, is_cml, is_ph_all, is_all_broad, is_phneg_tall = classify_indi(ipt)
                         if is_ps_link:
+                            key_cs = (cidx, iseq)
                             if is_heme:
                                 has_ps_heme_indi[cidx] = True
                             if is_cml:
                                 has_ps_cml_indi[cidx] = True
-                            if is_all:
-                                has_ps_all_indi[cidx] = True
+                                q_seq_cml_flag[key_cs] = True
+                            elif ipt not in {"PHILADELPHIA CHROMOSOME POSITIVE", "PHILADELPHIA CHROMOSOME TEST", "PRODUCT USED FOR UNKNOWN INDICATION"}:
+                                q_seq_noncml_flag[key_cs] = True
+                            if is_ph_all:
+                                q_seq_ph_all_flag[key_cs] = True
+                            if is_all_broad:
+                                q_seq_all_broad_flag[key_cs] = True
+                            if is_phneg_tall:
+                                q_seq_phneg_tall_flag[key_cs] = True
                         if tb:
                             if is_heme:
                                 tki_ps_heme_mask[cidx] |= tb
                             if is_cml:
                                 tki_ps_cml_mask[cidx] |= tb
-                            if is_all:
-                                tki_ps_all_mask[cidx] |= tb
+                            if is_phneg_tall:
+                                tki_ps_phneg_tall_mask[cidx] |= tb
+                # Resolve per-(case, seq) Ph+ ALL purity (zero Ph-neg/T-ALL leakage on same qualifying PS drug sequence)
+                for key_cs in set(q_seq_ph_all_flag.keys()) | set(q_seq_all_broad_flag.keys()) | set(q_seq_cml_flag.keys()):
+                    cidx, iseq = key_cs
+                    tb = q_tki_ps_seq_bits.get(key_cs, 0)
+                    if q_seq_cml_flag.get(key_cs) and q_seq_noncml_flag.get(key_cs):
+                        has_ps_cml_noncml_coindi[cidx] = True
+                    if q_seq_phneg_tall_flag.get(key_cs):
+                        has_ps_phneg_or_tall[cidx] = True
+                        continue
+                    if q_seq_ph_all_flag.get(key_cs):
+                        has_ps_ph_all_indi[cidx] = True
+                        if tb:
+                            tki_ps_ph_all_mask[cidx] |= tb
+                    if q_seq_all_broad_flag.get(key_cs):
+                        has_ps_all_broad_indi[cidx] = True
+                        if tb:
+                            tki_ps_all_broad_mask[cidx] |= tb
             del q_ps_seqs
             del q_tki_ps_seq_bits
 
@@ -842,6 +935,10 @@ def main() -> None:
                         m = PT_TO_AE_MASK.get(pt_u, 0)
                         if m:
                             ae_mask[cidx] |= m
+                        if pt_u in CLINICAL_PANCREATITIS_PTS:
+                            panc_sub_mask[cidx] |= PANC_CLIN_BIT
+                        elif pt_u in ENZYME_ELEVATION_ONLY_PTS:
+                            panc_sub_mask[cidx] |= PANC_LAB_BIT
 
             outc_mem = find_zip_member(zf, "OUTC")
             if outc_mem:
@@ -865,7 +962,6 @@ def main() -> None:
     # -----------------------------------------------------------------------
     # PASS 3: Multi-Course THER Overlap Forensics (ALL intervals per (cidx, seq)!)
     # -----------------------------------------------------------------------
-    tki_case_set = set(tki_ps_seqs_by_case.keys())
     # (cidx, seq) -> list of (start_date_or_None, end_date_or_None)
     ther_intervals: dict[tuple[int, str], list[tuple[dt.date | None, dt.date | None]]] = defaultdict(list)
     for q, zp in zip_paths:
@@ -894,23 +990,44 @@ def main() -> None:
 
     print(f"[Pass 3] Loaded multi-course THER intervals for {len(ther_intervals):,} (case, seq) pairs ({time.time()-t0:.1f}s).")
 
-    def check_ther_overlap(cidx: int, cname: str) -> tuple[bool, bool, bool]:
-        """Return (both_bounds_evaluable, confirmed_overlap, confirmed_disjoint) across ALL multi-course intervals."""
-        t_seqs = tki_ps_seqs_by_case.get(cidx, set())
+    def check_ther_overlap(cidx: int, drug: str, cname: str) -> tuple[bool, bool, bool, bool, bool]:
+        """Return (both_exact_starts, provable_overlap, both_complete, complete_overlap, complete_disjoint)
+        keyed strictly to the named TKI drug's PS sequences and the named comedication sequences."""
+        t_seqs = tki_ps_seqs_by_case_drug.get((cidx, drug), set())
         c_seqs = comed_seqs_by_case.get(cidx, {}).get(cname, set())
-        t_ints = [iv for s in t_seqs for iv in ther_intervals.get((cidx, s), []) if iv[0] is not None and iv[1] is not None and iv[0] <= iv[1]]
-        c_ints = [iv for s in c_seqs for iv in ther_intervals.get((cidx, s), []) if iv[0] is not None and iv[1] is not None and iv[0] <= iv[1]]
+        t_all = [iv for s in t_seqs for iv in ther_intervals.get((cidx, s), [])]
+        c_all = [iv for s in c_seqs for iv in ther_intervals.get((cidx, s), [])]
+        t_starts = [iv for iv in t_all if iv[0] is not None]
+        c_starts = [iv for iv in c_all if iv[0] is not None]
+        both_starts = bool(t_starts and c_starts)
+        provable_ov = False
+        if both_starts:
+            for ts, te in t_starts:
+                for cs, ce in c_starts:
+                    if ts == cs:
+                        provable_ov = True
+                    elif te is not None and ts <= te and ts <= cs <= te:
+                        provable_ov = True
+                    elif ce is not None and cs <= ce and cs <= ts <= ce:
+                        provable_ov = True
+                    elif te is not None and ce is not None and ts <= te and cs <= ce and max(ts, cs) <= min(te, ce):
+                        provable_ov = True
+                    if provable_ov:
+                        break
+                if provable_ov:
+                    break
+        t_ints = [iv for iv in t_all if iv[0] is not None and iv[1] is not None and iv[0] <= iv[1]]
+        c_ints = [iv for iv in c_all if iv[0] is not None and iv[1] is not None and iv[0] <= iv[1]]
         if not t_ints or not c_ints:
-            return (False, False, False)
+            return (both_starts, provable_ov, False, False, False)
         for ts, te in t_ints:
             for cs, ce in c_ints:
-                # Signed overlap: max(ts, cs) <= min(te, ce)
                 if max(ts, cs) <= min(te, ce):
-                    return (True, True, False)
-        return (True, False, True)
+                    return (both_starts, True, True, True, False)
+        return (both_starts, provable_ov, True, False, True)
 
     # -----------------------------------------------------------------------
-    # Define Clean Analysis Strata
+    # Define Clean Analysis Strata (Explicit Ph+ ALL Primary; Broad ALL & Exclusive CML Sensitivity)
     # -----------------------------------------------------------------------
     strata_defs = {
         "Global_FAERS": np.ones(n_cases, dtype=np.bool_),
@@ -918,30 +1035,37 @@ def main() -> None:
         "CML_Restricted": has_ps_cml_indi,
         "CML_Contemporaneous_2022_2026Q3": has_ps_cml_indi & (case_year >= 2022),
         "CML_Monotherapy": has_ps_cml_indi & (active_drug_count == 1),
-        "PhPlus_ALL_Restricted": has_ps_all_indi,
+        "PhPlus_ALL_Explicit": has_ps_ph_all_indi,
+    }
+    sens_strata_defs = {
+        "CML_Exclusive_NoCoIndi": has_ps_cml_indi & (~has_ps_cml_noncml_coindi),
+        "ALL_Broad_NoPhNeg_NoTALL": has_ps_all_broad_indi,
     }
     print("\n=== Cohort Strata Denominators (Canonical N = 9,779,939) ===")
     for sname, smask in strata_defs.items():
         print(f"  {sname:34s}: N = {int(smask.sum()):,}")
+    for sname, smask in sens_strata_defs.items():
+        print(f"  [Sens] {sname:27s}: N = {int(smask.sum()):,}")
 
     # Helper to select strictly PS-linked exposed mask for drug d in stratum s
     def exposed_mask_for(drug: str, sname: str) -> np.ndarray:
         bit = DRUG_BIT[drug]
-        base = strata_defs[sname]
+        base = strata_defs[sname] if sname in strata_defs else sens_strata_defs[sname]
         if sname.startswith("CML_"):
-            # Require the TKI's OWN PS drug_seq to be linked to CML indication!
             return base & ((tki_ps_cml_mask & bit) != 0)
-        if sname == "PhPlus_ALL_Restricted":
-            return base & ((tki_ps_all_mask & bit) != 0)
+        if sname == "PhPlus_ALL_Explicit":
+            return base & ((tki_ps_ph_all_mask & bit) != 0)
+        if sname == "ALL_Broad_NoPhNeg_NoTALL":
+            return base & ((tki_ps_all_broad_mask & bit) != 0)
         if sname == "Hematologic_Malignancy_BG":
             return base & ((tki_ps_heme_mask & bit) != 0)
         return base & ((ps_drug_mask & bit) != 0)
 
     # -----------------------------------------------------------------------
-    # 1. Demographics & Clinical Outcome Audit per Drug (Global & CML_Restricted)
+    # 1. Demographics & Clinical Outcome Audit per Drug (Global & CML_Restricted & PhPlus_ALL_Explicit)
     # -----------------------------------------------------------------------
     demo_rows: list[dict[str, Any]] = []
-    for sname in ["Global_FAERS", "CML_Restricted", "CML_Contemporaneous_2022_2026Q3", "PhPlus_ALL_Restricted"]:
+    for sname in ["Global_FAERS", "CML_Restricted", "CML_Contemporaneous_2022_2026Q3", "PhPlus_ALL_Explicit"]:
         for drug in DRUG_LIST:
             m = exposed_mask_for(drug, sname)
             n_exp = int(m.sum())
@@ -1003,7 +1127,7 @@ def main() -> None:
     # 3. Disproportionality (ROR / PRR / IC025 / Fisher / BH-FDR) across Strata
     # -----------------------------------------------------------------------
     disp_rows: list[dict[str, Any]] = []
-    for sname in ["Global_FAERS", "Hematologic_Malignancy_BG", "CML_Restricted", "CML_Contemporaneous_2022_2026Q3", "CML_Monotherapy", "PhPlus_ALL_Restricted"]:
+    for sname in ["Global_FAERS", "Hematologic_Malignancy_BG", "CML_Restricted", "CML_Contemporaneous_2022_2026Q3", "CML_Monotherapy", "PhPlus_ALL_Explicit"]:
         smask = strata_defs[sname]
         n_stratum = int(smask.sum())
         for drug in SIX_FDA_TKIS:
@@ -1050,7 +1174,7 @@ def main() -> None:
         ("ponatinib", "dasatinib"),
     ]
     h2h_rows: list[dict[str, Any]] = []
-    for sname in ["CML_Restricted", "CML_Contemporaneous_2022_2026Q3", "CML_Monotherapy", "PhPlus_ALL_Restricted"]:
+    for sname in ["CML_Restricted", "CML_Contemporaneous_2022_2026Q3", "CML_Monotherapy", "PhPlus_ALL_Explicit"]:
         for d1, d2 in h2h_pairs:
             m1_raw = exposed_mask_for(d1, sname)
             m2_raw = exposed_mask_for(d2, sname)
@@ -1135,9 +1259,13 @@ def main() -> None:
 
             # Multi-course THER signed overlap forensics on co-exposed event cases (a)
             both_ae_idxs = np.where(m_both & has_ae)[0]
-            n_eval, n_ov, n_disj = 0, 0, 0
+            n_starts, n_prov_ov, n_eval, n_ov, n_disj = 0, 0, 0, 0, 0
             for cidx in both_ae_idxs:
-                ev, ov, dj = check_ther_overlap(int(cidx), comed)
+                bs, po, ev, ov, dj = check_ther_overlap(int(cidx), drug, comed)
+                if bs:
+                    n_starts += 1
+                if po:
+                    n_prov_ov += 1
                 if ev:
                     n_eval += 1
                     if ov:
@@ -1152,6 +1280,8 @@ def main() -> None:
                 "ae_cluster": ae_name,
                 "n_drug_cohort": n_base,
                 "n_coexposed": int(m_both.sum()),
+                "ther_both_exact_starts": n_starts,
+                "ther_provable_overlap": n_prov_ov,
                 "ther_evaluable_cases": n_eval,
                 "ther_confirmed_overlap": n_ov,
                 "ther_confirmed_disjoint": n_disj,
@@ -1162,6 +1292,106 @@ def main() -> None:
     ddi_df["bh_fdr_q"] = bh_fdr(ddi_df["fisher_p"].tolist())
     ddi_df.to_csv(BASE_DIR / "faers_abl1_ddi_summary.csv", index=False)
 
+    # -----------------------------------------------------------------------
+    # 6. Targeted Sensitivity & Confounding Audits (Pancreatitis Clinical vs Lab,
+    #    Exclusive-CML, Broad ALL, and Azole vs Non-Azole CYP3A4i Ponatinib DILI)
+    # -----------------------------------------------------------------------
+    sens_rows: list[dict[str, Any]] = []
+    # (a) Clinical Pancreatitis vs Isolated Lipase/Amylase Lab Elevation in CML_Restricted
+    cml_base = strata_defs["CML_Restricted"]
+    has_clin_panc = (panc_sub_mask & PANC_CLIN_BIT) != 0
+    has_lab_only = ((panc_sub_mask & PANC_LAB_BIT) != 0) & (~has_clin_panc)
+    for drug in SIX_FDA_TKIS:
+        em = exposed_mask_for(drug, "CML_Restricted")
+        bg = cml_base & (~em)
+        for lbl, mask_ae in [("Clinical_Pancreatitis_Only", has_clin_panc), ("Isolated_Lipase_Amylase_Lab_Only", has_lab_only)]:
+            a = int((em & mask_ae).sum())
+            b = int(em.sum()) - a
+            c = int((bg & mask_ae).sum())
+            d = int(bg.sum()) - c
+            sens_rows.append({
+                "sensitivity_audit": "Pancreatitis_Surveillance_Split_ROR",
+                "stratum": "CML_Restricted",
+                "exposure": drug,
+                "comparator": "Rest_of_CML",
+                "endpoint": lbl,
+                **compute_2x2_metrics(a, b, c, d),
+            })
+    # Disjoint Asciminib vs Dasatinib & vs Imatinib on Clinical Pancreatitis vs Isolated Lab
+    for comp in ("dasatinib", "nilotinib", "imatinib"):
+        m1 = exposed_mask_for("asciminib", "CML_Restricted") & ((any_drug_mask & DRUG_BIT[comp]) == 0)
+        m2 = exposed_mask_for(comp, "CML_Restricted") & ((any_drug_mask & DRUG_BIT["asciminib"]) == 0)
+        for lbl, mask_ae in [("Clinical_Pancreatitis_Only", has_clin_panc), ("Isolated_Lipase_Amylase_Lab_Only", has_lab_only)]:
+            a = int((m1 & mask_ae).sum())
+            b = int(m1.sum()) - a
+            c = int((m2 & mask_ae).sum())
+            d = int(m2.sum()) - c
+            sens_rows.append({
+                "sensitivity_audit": "Pancreatitis_Surveillance_Split_H2H",
+                "stratum": "CML_Restricted",
+                "exposure": "asciminib",
+                "comparator": comp,
+                "endpoint": lbl,
+                **compute_2x2_metrics(a, b, c, d),
+            })
+    # (b) Exclusive-CML (no non-CML co-indications on qualifying PS sequence) key H2H & ROR
+    cml_excl = sens_strata_defs["CML_Exclusive_NoCoIndi"]
+    for drug, ae_name in [("asciminib", "Pancreatitis_Lipase"), ("ponatinib", "Hypertension"),
+                          ("nilotinib", "Arterial_Occlusive_Events"), ("dasatinib", "Pleural_Effusion")]:
+        em = exposed_mask_for(drug, "CML_Exclusive_NoCoIndi")
+        bg = cml_excl & (~em)
+        has_ae = (ae_mask & AE_BIT[ae_name]) != 0
+        a = int((em & has_ae).sum())
+        b = int(em.sum()) - a
+        c = int((bg & has_ae).sum())
+        d = int(bg.sum()) - c
+        sens_rows.append({
+            "sensitivity_audit": "CML_Exclusive_NoCoIndi_ROR",
+            "stratum": "CML_Exclusive_NoCoIndi",
+            "exposure": drug,
+            "comparator": "Rest_of_CML_Exclusive",
+            "endpoint": ae_name,
+            **compute_2x2_metrics(a, b, c, d),
+        })
+    # (c) Broad ALL secondary sensitivity (excluding Ph-neg & T-ALL): Asciminib vs Dasatinib Pancreatitis
+    m1_ba = exposed_mask_for("asciminib", "ALL_Broad_NoPhNeg_NoTALL") & ((any_drug_mask & DRUG_BIT["dasatinib"]) == 0)
+    m2_ba = exposed_mask_for("dasatinib", "ALL_Broad_NoPhNeg_NoTALL") & ((any_drug_mask & DRUG_BIT["asciminib"]) == 0)
+    has_panc = (ae_mask & AE_BIT["Pancreatitis_Lipase"]) != 0
+    sens_rows.append({
+        "sensitivity_audit": "ALL_Broad_Secondary_H2H",
+        "stratum": "ALL_Broad_NoPhNeg_NoTALL",
+        "exposure": "asciminib",
+        "comparator": "dasatinib",
+        "endpoint": "Pancreatitis_Lipase",
+        **compute_2x2_metrics(
+            int((m1_ba & has_panc).sum()), int(m1_ba.sum()) - int((m1_ba & has_panc).sum()),
+            int((m2_ba & has_panc).sum()), int(m2_ba.sum()) - int((m2_ba & has_panc).sum()),
+        ),
+    })
+    # (d) Ponatinib + CYP3A4i DILI split: Triazole antifungals (intrinsically hepatotoxic) vs Non-Azole CYP3A4i
+    pon_cml = exposed_mask_for("ponatinib", "CML_Restricted")
+    has_dili = (ae_mask & AE_BIT["Hepatotoxicity_DILI"]) != 0
+    has_az = (comed_mask & COMED_BIT["CYP3A4_Azole_Only"]) != 0
+    has_nonaz = ((comed_mask & COMED_BIT["CYP3A4_NonAzole_Only"]) != 0) & (~has_az)
+    has_any_cyp = (comed_mask & COMED_BIT["CYP3A4_Inhib"]) != 0
+    m_no_cyp = pon_cml & (~has_any_cyp)
+    for lbl, m_sub in [("Ponatinib_Plus_Triazole_Antifungal", pon_cml & has_az), ("Ponatinib_Plus_NonAzole_CYP3A4i", pon_cml & has_nonaz)]:
+        a = int((m_sub & has_dili).sum())
+        b = int(m_sub.sum()) - a
+        c = int((m_no_cyp & has_dili).sum())
+        d = int(m_no_cyp.sum()) - c
+        sens_rows.append({
+            "sensitivity_audit": "Ponatinib_CYP3A4i_Azole_Confounding_Split",
+            "stratum": "CML_Restricted",
+            "exposure": lbl,
+            "comparator": "Ponatinib_No_CYP3A4i",
+            "endpoint": "Hepatotoxicity_DILI",
+            **compute_2x2_metrics(a, b, c, d),
+        })
+    sens_df = pd.DataFrame(sens_rows)
+    sens_df["bh_fdr_q"] = bh_fdr(sens_df["fisher_p"].tolist())
+    sens_df.to_csv(BASE_DIR / "faers_abl1_sensitivity_audit.csv", index=False)
+
     # Save audit meta JSON
     audit_meta = {
         "quarters": f"{QUARTERS[0]}-{QUARTERS[-1]} ({len(QUARTERS)} quarters)",
@@ -1171,6 +1401,7 @@ def main() -> None:
         "purged_deleted_cases": n_deleted_removed,
         "canonical_surviving_cases": n_cases,
         "strata_counts": {k: int(v.sum()) for k, v in strata_defs.items()},
+        "sensitivity_strata_counts": {k: int(v.sum()) for k, v in sens_strata_defs.items()},
         "elapsed_sec": round(time.time() - t0, 1),
     }
     (CACHE_DIR / "faers_abl1_audit_meta.json").write_text(json.dumps(audit_meta, indent=2) + "\n", encoding="utf-8")

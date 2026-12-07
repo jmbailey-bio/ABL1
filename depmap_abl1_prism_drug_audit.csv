@@ -1,15 +1,15 @@
-drug_name,prism_id,screen,drug_class,n_unique_patients_total,n_cml_bcr_abl1,cml_median_log2fc,cml_min_log2fc,non_fusion_n,non_fusion_median_log2fc,non_fusion_iqr_log2fc,non_fusion_pct_lt_neg1,non_fusion_pct_lt_neg2,cml_minus_non_fusion_delta,cml_robust_z,mwu_p_cml_vs_non_fusion,sup_b15_p190_log2fc,all_sil_nup214_log2fc,mg63_nonfusion_log2fc,scc3_nonfusion_log2fc,bh_fdr_q
-Asciminib,BRD:BRD-K00003456-001-01-9,REP.1M,STAMP Myristoyl Allosteric (FDA),868,10,-1.7241,-2.3135,856,-0.1062,0.7271,9.46,1.29,-1.6179,-3.002,1.3896830070110982e-07,-0.2473,-2.9097,0.5021,-0.2556,1.3896830070110982e-07
-Imatinib (REP.1M),BRD:BRD-K92723993-001-17-4,REP.1M,Type II ATP-Competitive (1st-gen FDA),877,11,-1.7135,-2.462,864,-0.0172,0.452,3.12,1.16,-1.6964,-5.063,1.3364607607947765e-08,-0.192,-2.7829,-1.518,0.0499,4.0093822823843294e-08
-Radotinib,BRD:BRD-K00004716-001-01-9,REP.1M,Type II ATP-Competitive (2nd-gen Korea),868,10,-1.4745,-3.0041,856,0.0173,0.6044,4.09,0.35,-1.4917,-3.33,9.108763433495345e-08,-0.2241,-1.5187,0.1099,0.1051,1.366314515024302e-07
-Imatinib (REP.PRIMARY),BRD:BRD-K92723993-001-06-7,REP.PRIMARY,Type II ATP-Competitive (1st-gen FDA),550,0,,,550,-0.6363,0.6818,24.55,1.45,,,,,,-1.4254,,
-Dasatinib,BRD:BRD-K49328571-001-15-0,REP.PRIMARY,Type I Dual SRC/ABL (2nd-gen FDA),541,0,,,541,-1.6724,1.6462,72.64,40.67,,,,,,-2.4899,,
-Nilotinib,BRD:BRD-K81528515-001-13-8,REP.PRIMARY,Type II ATP-Competitive (2nd-gen FDA),526,0,,,526,-0.2106,0.5278,3.23,0.38,,,,,,-0.7362,,
-Bosutinib,BRD:BRD-K99964838-001-11-9,REP.PRIMARY,Type I Dual SRC/ABL (2nd-gen FDA),548,0,,,548,-0.0613,0.9278,12.04,1.28,,,,,,1.0253,,
-Ponatinib,BRD:BRD-K44227013-001-06-4,REP.PRIMARY,Type II Pan-BCR-ABL T315I (3rd-gen FDA),545,0,,,545,-2.0993,1.4373,84.95,53.76,,,,,,-0.3681,,
-Flumatinib,BRD:BRD-K68870568-066-01-5,REP.PRIMARY,Type II ATP-Competitive (China),548,0,,,548,-0.1557,0.5775,7.3,0.73,,,,,,-2.1232,,
-Bafetinib,BRD:BRD-A75975749-001-01-4,REP.PRIMARY,Type II Dual LYN/ABL (Investigational),529,0,,,529,0.0972,0.5588,4.35,0.0,,,,,,-0.6951,,
-Rebastinib,BRD:BRD-K76694128-001-05-0,REP.PRIMARY,Switch-Control Multi-Kinase (TIE2/ABL),466,0,,,466,-5.2879,1.1233,100.0,100.0,,,,,,-3.0987,,
-GNF-2,BRD:BRD-K97056771-001-13-1,REP.PRIMARY,Myristoyl Allosteric Progenitor (Tool),550,0,,,550,0.0951,0.4726,0.36,0.0,,,,,,0.3987,,
-GNF-5,BRD:BRD-K87632963-001-03-0,REP.PRIMARY,Myristoyl Allosteric Progenitor (Tool),465,0,,,465,0.2384,0.3626,0.22,0.0,,,,,,0.704,,
-Saracatinib,BRD:BRD-K19540840-001-09-4,REP.PRIMARY,Type I SRC/ABL Inhibitor (Tool),550,0,,,550,-0.1083,1.2226,18.36,4.18,,,,,,-0.2187,,
+drug_name,prism_id,screen,drug_class,n_unique_patients_total,n_cml_bcr_abl1,cml_median_log2fc,cml_min_log2fc,non_fusion_n,non_fusion_median_log2fc,non_fusion_iqr_log2fc,non_fusion_pct_lt_neg1,non_fusion_pct_lt_neg2,non_fusion_solid_n,non_fusion_solid_pct_lt_neg1,cml_minus_non_fusion_delta,cml_robust_z,mwu_p_cml_vs_non_fusion,sup_b15_p190_log2fc,all_sil_nup214_log2fc,mg63_nonfusion_log2fc,scc3_nonfusion_log2fc,bh_fdr_q
+Asciminib,BRD:BRD-K00003456-001-01-9,REP.1M,STAMP Myristoyl Allosteric (FDA),868,10,-1.7241,-2.3135,856,-0.1062,0.7271,9.46,1.29,757,9.64,-1.6179,-3.002,1.3896830070110982e-07,-0.2473,-2.9097,0.5021,-0.2556,1.3896830070110982e-07
+Imatinib (REP.1M),BRD:BRD-K92723993-001-17-4,REP.1M,Type II ATP-Competitive (1st-gen FDA),877,11,-1.7135,-2.462,864,-0.0172,0.452,3.12,1.16,762,2.76,-1.6964,-5.063,1.3364607607947765e-08,-0.192,-2.7829,-1.518,0.0499,4.0093822823843294e-08
+Radotinib,BRD:BRD-K00004716-001-01-9,REP.1M,Type II ATP-Competitive (2nd-gen Korea),868,10,-1.4745,-3.0041,856,0.0173,0.6044,4.09,0.35,757,3.83,-1.4917,-3.33,9.108763433495345e-08,-0.2241,-1.5187,0.1099,0.1051,1.366314515024302e-07
+Imatinib (REP.PRIMARY),BRD:BRD-K92723993-001-06-7,REP.PRIMARY,Type II ATP-Competitive (1st-gen FDA),550,0,,,550,-0.6363,0.6818,24.55,1.45,550,24.55,,,,,,-1.4254,,
+Dasatinib,BRD:BRD-K49328571-001-15-0,REP.PRIMARY,Type I Dual SRC/ABL (2nd-gen FDA),541,0,,,541,-1.6724,1.6462,72.64,40.67,541,72.64,,,,,,-2.4899,,
+Nilotinib,BRD:BRD-K81528515-001-13-8,REP.PRIMARY,Type II ATP-Competitive (2nd-gen FDA),526,0,,,526,-0.2106,0.5278,3.23,0.38,526,3.23,,,,,,-0.7362,,
+Bosutinib,BRD:BRD-K99964838-001-11-9,REP.PRIMARY,Type I Dual SRC/ABL (2nd-gen FDA),548,0,,,548,-0.0613,0.9278,12.04,1.28,548,12.04,,,,,,1.0253,,
+Ponatinib,BRD:BRD-K44227013-001-06-4,REP.PRIMARY,Type II Pan-BCR-ABL T315I (3rd-gen FDA),545,0,,,545,-2.0993,1.4373,84.95,53.76,545,84.95,,,,,,-0.3681,,
+Flumatinib,BRD:BRD-K68870568-066-01-5,REP.PRIMARY,Type II ATP-Competitive (China),548,0,,,548,-0.1557,0.5775,7.3,0.73,548,7.3,,,,,,-2.1232,,
+Bafetinib,BRD:BRD-A75975749-001-01-4,REP.PRIMARY,Type II Dual LYN/ABL (Investigational),529,0,,,529,0.0972,0.5588,4.35,0.0,529,4.35,,,,,,-0.6951,,
+Rebastinib,BRD:BRD-K76694128-001-05-0,REP.PRIMARY,Switch-Control Multi-Kinase (TIE2/ABL),466,0,,,466,-5.2879,1.1233,100.0,100.0,466,100.0,,,,,,-3.0987,,
+GNF-2,BRD:BRD-K97056771-001-13-1,REP.PRIMARY,Myristoyl Allosteric Progenitor (Tool),550,0,,,550,0.0951,0.4726,0.36,0.0,550,0.36,,,,,,0.3987,,
+GNF-5,BRD:BRD-K87632963-001-03-0,REP.PRIMARY,Myristoyl Allosteric Progenitor (Tool),465,0,,,465,0.2384,0.3626,0.22,0.0,465,0.22,,,,,,0.704,,
+Saracatinib,BRD:BRD-K19540840-001-09-4,REP.PRIMARY,Type I SRC/ABL Inhibitor (Tool),550,0,,,550,-0.1083,1.2226,18.36,4.18,550,18.36,,,,,,-0.2187,,

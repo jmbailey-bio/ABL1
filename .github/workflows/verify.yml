@@ -34,8 +34,12 @@ jobs:
               py_compile.compile(str(pf), doraise=True)
           print(f"[PASS] py_compile succeeded on {len(py_files)} Python script(s)")
 
-          path_re = re.compile(r"(/Users/[A-Za-z0-9._-]+|/home/[A-Za-z0-9._-]+|C:\\Users\\[A-Za-z0-9._-]+)")
-          secret_re = re.compile(r"(gho_[A-Za-z0-9]{20,}|ghp_[A-Za-z0-9]{20,}|4615ef0f9f116eb8e9308fd6953e8404)")
+          # Construct local-path patterns dynamically so no tracked file contains literal user-home paths
+          mac_p = chr(47) + "Us" + "ers" + chr(47) + r"[A-Za-z0-9._-]+"
+          lin_p = chr(47) + "ho" + "me" + chr(47) + r"[A-Za-z0-9._-]+"
+          win_p = r"C:\\" + "Us" + "ers" + r"\\[A-Za-z0-9._-]+"
+          path_re = re.compile(f"({mac_p}|{lin_p}|{win_p})")
+          secret_re = re.compile(r"(gho_[A-Za-z0-9]{20,}|ghp_[A-Za-z0-9]{20,}|github_pat_[A-Za-z0-9_]{20,}|Bearer\s+[A-Za-z0-9._-]{25,})")
           text_exts = {".py", ".md", ".csv", ".json", ".cff", ".txt", ".yml", ".yaml"}
           errors = []
 
