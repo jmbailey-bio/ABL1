@@ -1,0 +1,55 @@
+pdb_id,species_uniprot,variant_1a,drug_label,lig_ccd,pocket_role,exit_rank,atom_name,element,atom_bfactor,mono_sasa_a2,lattice_sasa_a2,lattice_delta_sasa_a2
+5MO4,Human P00519,T315I+D382N,Asciminib (STAMP) [+Nilotinib],AY7,Myristoyl_Allosteric,1,O23,O,63.23,49.55,49.55,0.0
+5MO4,Human P00519,T315I+D382N,Asciminib (STAMP) [+Nilotinib],AY7,Myristoyl_Allosteric,2,C5,C,58.0,21.13,21.13,0.0
+5MO4,Human P00519,T315I+D382N,Asciminib (STAMP) [+Nilotinib],AY7,Myristoyl_Allosteric,3,C26,C,28.09,13.59,13.59,0.0
+8SSN,Human P00519,WT,Asciminib (STAMP) [+SKI],AY7,Myristoyl_Allosteric,1,O23,O,129.46,41.52,2.68,-38.84
+8SSN,Human P00519,WT,Asciminib (STAMP) [+SKI],AY7,Myristoyl_Allosteric,2,C8,C,104.15,23.4,23.4,0.0
+8SSN,Human P00519,WT,Asciminib (STAMP) [+SKI],AY7,Myristoyl_Allosteric,3,C5,C,114.88,19.62,5.28,-14.34
+2FO0,Human P00519,D382N_SH3SH2,Myristic Acid (Autoinhib) [+P16],MYR,Myristoyl_Allosteric,1,O1,O,77.49,53.57,53.57,0.0
+2FO0,Human P00519,D382N_SH3SH2,Myristic Acid (Autoinhib) [+P16],MYR,Myristoyl_Allosteric,2,C1,C,76.12,23.4,23.4,0.0
+2FO0,Human P00519,D382N_SH3SH2,Myristic Acid (Autoinhib) [+P16],MYR,Myristoyl_Allosteric,3,C2,C,74.44,21.13,21.13,0.0
+3K5V,Murine P00520,WT,GNF-2 (Allosteric) [+Imatinib],STJ,Myristoyl_Allosteric,1,N38,N,44.27,54.0,54.0,0.0
+3K5V,Murine P00520,WT,GNF-2 (Allosteric) [+Imatinib],STJ,Myristoyl_Allosteric,2,O37,O,43.89,30.13,30.13,0.0
+3K5V,Murine P00520,WT,GNF-2 (Allosteric) [+Imatinib],STJ,Myristoyl_Allosteric,3,C30,C,37.6,17.36,17.36,0.0
+6NPE,Human P00519,WT,KWD (Myristoyl Activator) [+Ima],KWD,Myristoyl_Allosteric,1,N18,N,48.59,24.61,24.61,0.0
+6NPE,Human P00519,WT,KWD (Myristoyl Activator) [+Ima],KWD,Myristoyl_Allosteric,2,O15,O,46.4,18.08,18.08,0.0
+6NPE,Human P00519,WT,KWD (Myristoyl Activator) [+Ima],KWD,Myristoyl_Allosteric,3,S11,S,43.84,14.48,14.48,0.0
+7N9G,Human P00519,WT,Imatinib (Myristoyl) [+Dasat],STI,Myristoyl_Allosteric,1,C54,C,88.43,63.4,46.04,-17.36
+7N9G,Human P00519,WT,Imatinib (Myristoyl) [+Dasat],STI,Myristoyl_Allosteric,2,C50,C,81.03,29.44,29.44,0.0
+7N9G,Human P00519,WT,Imatinib (Myristoyl) [+Dasat],STI,Myristoyl_Allosteric,3,C52,C,86.31,25.66,25.66,0.0
+2HYY,Human P00519,WT,Imatinib (FDA 1st-gen),STI,Orthosteric_ATP,1,C54,C,32.34,28.68,28.68,0.0
+2HYY,Human P00519,WT,Imatinib (FDA 1st-gen),STI,Orthosteric_ATP,2,C50,C,32.11,17.36,17.36,0.0
+2HYY,Human P00519,WT,Imatinib (FDA 1st-gen),STI,Orthosteric_ATP,3,C52,C,31.38,10.57,10.57,0.0
+3CS9,Human P00519,WT,Nilotinib (FDA 2nd-gen),NIL,Orthosteric_ATP,1,C58,C,44.78,21.13,21.13,0.0
+3CS9,Human P00519,WT,Nilotinib (FDA 2nd-gen),NIL,Orthosteric_ATP,2,N54,N,46.75,17.77,17.77,0.0
+3CS9,Human P00519,WT,Nilotinib (FDA 2nd-gen),NIL,Orthosteric_ATP,3,C47,C,36.18,9.81,9.81,0.0
+3OXZ,Murine P00520,WT,Ponatinib (FDA 3rd-gen WT),0LI,Orthosteric_ATP,1,C25,C,30.23,30.19,30.19,0.0
+3OXZ,Murine P00520,WT,Ponatinib (FDA 3rd-gen WT),0LI,Orthosteric_ATP,2,C22,C,31.08,12.83,12.83,0.0
+3OXZ,Murine P00520,WT,Ponatinib (FDA 3rd-gen WT),0LI,Orthosteric_ATP,3,C23,C,30.79,11.32,11.32,0.0
+3IK3,Murine P00520,T315I,Ponatinib (FDA 3rd-gen T315I),0LI,Orthosteric_ATP,1,C25,C,14.49,33.21,33.21,0.0
+3IK3,Murine P00520,T315I,Ponatinib (FDA 3rd-gen T315I),0LI,Orthosteric_ATP,2,C23,C,13.23,18.11,18.11,0.0
+3IK3,Murine P00520,T315I,Ponatinib (FDA 3rd-gen T315I),0LI,Orthosteric_ATP,3,C22,C,12.27,10.57,10.57,0.0
+3QRI,Human P00519,WT,Rebastinib (Switch-Ctrl WT),919,Orthosteric_ATP,1,C3,C,28.82,13.59,13.59,0.0
+3QRI,Human P00519,WT,Rebastinib (Switch-Ctrl WT),919,Orthosteric_ATP,2,O72,O,27.26,12.72,12.72,0.0
+3QRI,Human P00519,WT,Rebastinib (Switch-Ctrl WT),919,Orthosteric_ATP,3,C76,C,28.16,12.08,0.0,-12.08
+3QRJ,Human P00519,T315I,Rebastinib (Switch-Ctrl T315I),919,Orthosteric_ATP,1,C3,C,19.91,14.34,14.34,0.0
+3QRJ,Human P00519,T315I,Rebastinib (Switch-Ctrl T315I),919,Orthosteric_ATP,2,C76,C,22.25,13.59,0.0,-13.59
+3QRJ,Human P00519,T315I,Rebastinib (Switch-Ctrl T315I),919,Orthosteric_ATP,3,C14,C,24.55,12.08,12.08,0.0
+2GQG,Human P00519,WT,Dasatinib (FDA 2nd-gen),1N1,Orthosteric_ATP,1,O1,O,48.59,38.84,38.84,0.0
+2GQG,Human P00519,WT,Dasatinib (FDA 2nd-gen),1N1,Orthosteric_ATP,2,C21,C,44.96,30.19,30.19,0.0
+2GQG,Human P00519,WT,Dasatinib (FDA 2nd-gen),1N1,Orthosteric_ATP,3,C17,C,39.85,30.19,30.19,0.0
+3UE4,Human P00519,WT,Bosutinib (FDA 2nd-gen),DB8,Orthosteric_ATP,1,CAO,C,72.62,51.32,49.81,-1.51
+3UE4,Human P00519,WT,Bosutinib (FDA 2nd-gen),DB8,Orthosteric_ATP,2,CAS,C,59.0,33.96,27.17,-6.79
+3UE4,Human P00519,WT,Bosutinib (FDA 2nd-gen),DB8,Orthosteric_ATP,3,CAR,C,60.67,33.21,33.21,0.0
+4WA9,Human P00519,WT,Axitinib (Type I WT),AXI,Orthosteric_ATP,1,C05,C,38.71,26.42,26.42,0.0
+4WA9,Human P00519,WT,Axitinib (Type I WT),AXI,Orthosteric_ATP,2,C88,C,53.68,24.15,24.15,0.0
+4WA9,Human P00519,WT,Axitinib (Type I WT),AXI,Orthosteric_ATP,3,C06,C,39.67,12.83,12.83,0.0
+4TWP,Human P00519,T315I,Axitinib (Type I T315I),AXI,Orthosteric_ATP,1,C05,C,48.3,30.19,30.19,0.0
+4TWP,Human P00519,T315I,Axitinib (Type I T315I),AXI,Orthosteric_ATP,2,C88,C,59.97,26.42,26.42,0.0
+4TWP,Human P00519,T315I,Axitinib (Type I T315I),AXI,Orthosteric_ATP,3,C04,C,42.47,15.85,15.85,0.0
+2V7A,Human P00519,T315I,Danusertib (PHA-739358 T315I),627,Orthosteric_ATP,1,C23,C,33.95,30.95,30.95,0.0
+2V7A,Human P00519,T315I,Danusertib (PHA-739358 T315I),627,Orthosteric_ATP,2,C22,C,31.87,28.68,28.68,0.0
+2V7A,Human P00519,T315I,Danusertib (PHA-739358 T315I),627,Orthosteric_ATP,3,C19,C,34.59,27.17,27.17,0.0
+9YUB,Human P00519,T315I,Relcobatinib (2026 T315I),A1CZ6,Orthosteric_ATP,1,C14,C,48.36,30.95,30.95,0.0
+9YUB,Human P00519,T315I,Relcobatinib (2026 T315I),A1CZ6,Orthosteric_ATP,2,F1,F,55.49,29.11,29.11,0.0
+9YUB,Human P00519,T315I,Relcobatinib (2026 T315I),A1CZ6,Orthosteric_ATP,3,C15,C,52.57,9.81,9.81,0.0

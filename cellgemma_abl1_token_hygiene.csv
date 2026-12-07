@@ -1,0 +1,6 @@
+CellGemma_Run,Source_Genes_In_Prompt,Raw_Tokens,Early_Truncated_lt512,Valid_Tokens,Unique_Valid_Genes,Malformed_Count,Malformed_Tokens,Duplicate_Genes,Most_Repeated_Token,Max_Single_Token_Repeat,Same_Run_Sign_Conflicts,Conflict_Genes,Up_Count,Down_Count,Ribo_Up_Count,Ribo_Up_Pct,Ribo_Top50_Up_Pct,Prompt_Echo_In_Down,Prompt_Echo_In_Top20_Down,Prompt_Echo_In_Up
+asciminib,50,512,False,512,499,0,,13,+KCTD5,2,1,ZNF768,246,253,4,1.63,2.0,3,2,0
+ponatinib,50,213,True,212,210,1,+,2,-TNPO2,2,1,GSDMD,105,105,12,11.43,18.0,7,7,0
+dasatinib,50,512,False,512,504,0,,7,+ZYG11A,2,3,PSMA2; ANGPT2; C1QL1,249,255,3,1.2,0.0,4,3,0
+abl1_crispr_ko,50,512,False,512,475,0,,27,-LY6G6C,9,0,,251,224,2,0.8,2.0,1,1,1
+gmb475_protac,50,512,False,512,504,0,,8,-TUBGCP4,2,0,,253,251,11,4.35,6.0,1,0,1

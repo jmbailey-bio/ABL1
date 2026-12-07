@@ -1,0 +1,29 @@
+gene,library,spacer_slot,sgrna,genome_alignment,chrom,cut_pos_grch38,strand,transcript,exon,domain,retained_p210_e14a2,retained_p210_e13a2,retained_p190_e1a2,retained_nup214_abl1,used_by_chronos,inferred_guide_efficacy
+ABL1,Avana,1,GAGCGTGGTGATGAGCCCGT,chr9_130862835_-,chr9,130862835.0,-,NM_005157.6,Exon 4,SH2-Kinase Linker / N-lobe P-loop & ATP Site (RETAINED),True,True,True,True,True,0.9699
+ABL1,Avana,1,GCAAGGTACTCACAGCCCCA,chr9_130880536_-,chr9,130880536.0,-,NM_005157.6,Exon 10,Kinase C-lobe / Myristoyl STAMP Pocket alphaI-helix (RETAINED),True,True,True,True,True,0.9953
+ABL1,Avana,1,GCTAGAGAAGGACTACCGCA,chr9_130878513_+,chr9,130878513.0,+,NM_005157.6,Exon 8,Kinase C-lobe / Myristoyl STAMP Pocket alphaI-helix (RETAINED),True,True,True,True,True,0.9994
+ABL1,Avana,1,GCTGCTCAGCAGATACTCAG,chr9_130854959_-,chr9,130854959.0,-,NM_005157.6,Exon 3,SH3-SH2 Regulatory Domain (RETAINED),True,True,True,True,True,0.9321
+BCR,Avana,1,GCAATCCTCAAAACTCCGGG,chr22_23181915_-,chr22,23181915.0,-,NM_004327.4,Exon 1,Coiled-coil Oligomerization / Y177 GRB2-dock / Ser-Thr Kinase (RETAINED p190 & p210),True,True,True,False,True,0.9641
+BCR,Avana,1,GCAGCGCAGCCGTATCCAGG,chr22_23253821_-,chr22,23253821.0,-,NM_004327.4,Exon 2,DH / PH RhoGEF Regulatory Domain (RETAINED p210 only; DELETED p190),True,True,False,False,True,0.9115
+BCR,Avana,1,GGTGAAGGTCAACGACAAAG,chr22_23181540_+,chr22,23181540.0,+,NM_004327.4,Exon 1,Coiled-coil Oligomerization / Y177 GRB2-dock / Ser-Thr Kinase (RETAINED p190 & p210),True,True,True,False,True,0.9706
+BCR,Avana,1,TGAGCTCTACGAGATCCACA,chr22_23261457_+,chr22,23261457.0,+,NM_004327.4,Exon 4,DH / PH RhoGEF Regulatory Domain (RETAINED p210 only; DELETED p190),True,True,False,False,True,0.8179
+ABL1,KY,1,AGGTCAATTCCCGGGTAAG,chr9_130878462_-,chr9,130878462.0,-,NM_005157.6,Exon 8,Kinase C-lobe / Myristoyl STAMP Pocket alphaI-helix (RETAINED),True,True,True,True,True,0.9787
+ABL1,KY,1,ATCATTCAACGGTGGCCGA,chr9_130862830_+,chr9,130862830.0,+,NM_005157.6,Exon 4,SH2-Kinase Linker / N-lobe P-loop & ATP Site (RETAINED),True,True,True,True,True,0.9648
+ABL1,KY,1,CATCTCGCTGAGATACGAA,chr9_130855048_+,chr9,130855048.0,+,NM_005157.6,Exon 3,SH3-SH2 Regulatory Domain (RETAINED),True,True,True,True,True,0.4979
+ABL1,KY,1,GCCGCTCGTTGGAACTCCA,chr9_130854132_+,chr9,130854132.0,+,NM_005157.6,Exon 2,Cap-SH3 Linker / SH3 Domain (RETAINED),True,True,True,True,True,0.9747
+ABL1,KY,1,GTCCCCCAACTACGACAAG,chr9_130862912_+,chr9,130862912.0,+,NM_005157.6,Exon 4,SH2-Kinase Linker / N-lobe P-loop & ATP Site (RETAINED),True,True,True,True,True,0.955
+BCR,KY,1,ACCGCCATTGGCGTCGATC,chr22_23181742_-,chr22,23181742.0,-,NM_004327.4,Exon 1,Coiled-coil Oligomerization / Y177 GRB2-dock / Ser-Thr Kinase (RETAINED p190 & p210),True,True,True,False,True,0.0895
+BCR,KY,1,ACTTCGAGCGGATCCGCAA,chr22_23181445_+,chr22,23181445.0,+,NM_004327.4,Exon 1,Coiled-coil Oligomerization / Y177 GRB2-dock / Ser-Thr Kinase (RETAINED p190 & p210),True,True,True,False,True,0.868
+BCR,KY,1,ATCTGGCCCAACGATGGCG,chr22_23182212_+,chr22,23182212.0,+,NM_004327.4,Exon 1,Coiled-coil Oligomerization / Y177 GRB2-dock / Ser-Thr Kinase (RETAINED p190 & p210),True,True,True,False,True,0.9642
+BCR,KY,1,CGAGGAGCGTCCCCGGTAA,chr22_23181652_-,chr22,23181652.0,-,NM_004327.4,Exon 1,Coiled-coil Oligomerization / Y177 GRB2-dock / Ser-Thr Kinase (RETAINED p190 & p210),True,True,True,False,True,0.9985
+BCR,KY,1,GCTCGTTCGGAACACCACC,chr22_23253817_+,chr22,23253817.0,+,NM_004327.4,Exon 2,DH / PH RhoGEF Regulatory Domain (RETAINED p210 only; DELETED p190),True,True,False,False,True,0.9382
+ABL1,Humagne,1,ACGGTGGCCGACGGGCTCATCAC,chr9_130862840_+,chr9,130862840.0,+,NM_005157.6,Exon 4,SH2-Kinase Linker / N-lobe P-loop & ATP Site (RETAINED),True,True,True,True,True,0.9944
+ABL1,Humagne,2,GTGGCCAGTGGAGATAACACTCT,chr9_130854218_+,chr9,130854218.0,+,NM_005157.6,Exon 2,Cap-SH3 Linker / SH3 Domain (RETAINED),True,True,True,True,True,
+ABL1,Humagne,1,CGGGTAAGGGGACATGCCATAGG,chr9_130878449_-,chr9,130878449.0,-,NM_005157.6,Exon 8,Kinase C-lobe / Myristoyl STAMP Pocket alphaI-helix (RETAINED),True,True,True,True,True,0.9979
+ABL1,Humagne,2,ATTCAGGCCGCCCTCCGGGGGAC,chr9_130884027_-,chr9,130884027.0,-,NM_005157.6,Exon 11,C-terminal Proline-rich / NLS / F-actin Domain (RETAINED),True,True,True,True,True,
+BCR,Humagne,1,CAGGATTACATTCCAGCATCTTA,UNMAPPED_MULTI,NA,,NA,NM_004327.4,Unmapped/Multi-hit,Unmapped/Multi-hit,False,False,False,False,True,0.9978
+BCR,Humagne,2,CCAGGTATGGGAAGACAGGCTCC,chr22_23314728_+,chr22,23314728.0,+,NM_004327.4,Intron 22-23,Intronic/Flanking,False,False,False,False,True,
+BCR,Humagne,1,GAGCGGATCCGCAAGGGCCATGG,chr22_23181452_+,chr22,23181452.0,+,NM_004327.4,Exon 1,Coiled-coil Oligomerization / Y177 GRB2-dock / Ser-Thr Kinase (RETAINED p190 & p210),True,True,True,False,True,0.4297
+BCR,Humagne,2,CATGGCAACTCCGTAGTTGTCCA,chr22_23268443_-,chr22,23268443.0,-,NM_004327.4,Exon 5,DH / PH RhoGEF Regulatory Domain (RETAINED p210 only; DELETED p190),True,True,False,False,True,
+BCR,Humagne,1,GAGGATTGCGGAGGCGGCTATAC,chr22_23181941_+,chr22,23181941.0,+,NM_004327.4,Exon 1,Coiled-coil Oligomerization / Y177 GRB2-dock / Ser-Thr Kinase (RETAINED p190 & p210),True,True,True,False,True,0.9929
+BCR,Humagne,2,ACCGTCATGGACTGCCGTCGGGG,chr22_23273743_-,chr22,23273743.0,-,NM_004327.4,Exon 8,DH / PH RhoGEF Regulatory Domain (RETAINED p210 only; DELETED p190),True,True,False,False,True,
