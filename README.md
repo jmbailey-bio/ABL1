@@ -3,7 +3,7 @@
 Not yet passed internal AI review.
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24943881.svg)](https://doi.org/10.5281/zenodo.24943881)
-[![Verified Reproducible](https://github.com/jmbailey-bio/ABL1/actions/workflows/verify.yml/badge.svg)](https://github.com/jmbailey-bio/ABL1/actions/workflows/verify.yml)
+[![Source and artifact checks](https://github.com/jmbailey-bio/ABL1/actions/workflows/verify.yml/badge.svg)](https://github.com/jmbailey-bio/ABL1/actions/workflows/verify.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
 **Dual-Pocket Translational Pharmacology of Oncogenic *ABL1*: Genomics, Transcriptomics, Stratified Pharmacovigilance, and Structure-Guided Degrader Design**
